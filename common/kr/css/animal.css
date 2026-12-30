@@ -83,9 +83,10 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .btn-burger i:nth-child(2) {top: calc(50% + 2px);}
 .btn-menu {display: none;}
 .btn-apply {position: relative; z-index: 2; align-self: flex-start; width: 7.6rem; height: 4rem; font-family: "Pretendard-Bold", sans-serif; font-size: max(.95rem, 13px); color: var(--cream2); text-align: center;}
-.btn-apply::before {content: ""; position: absolute; inset: -1rem 0 0; border-radius: 0 0 .875rem .875rem; background: var(--key); transition: transform .27s ease;}
-.btn-apply::after {content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--cream2); opacity: 0; transition: opacity .27s ease, transform .27s ease;}
-.btn-apply span {position: relative; display: block; line-height: 4rem; transition: transform .27s ease;}
+.btn-apply::before {content: ""; position: absolute; inset: -.75rem 0 0; border-radius: 0 0 1.25rem 1.25rem; background: var(--key); transition: transform .27s ease-out;}
+.btn-apply::after {content: ""; position: absolute; left: -.5rem; right: -.5rem; top: 0; height: .5rem; background: radial-gradient(circle at 0 100%, transparent .48rem, var(--key) .5rem) 0 0 / .5rem .5rem no-repeat, radial-gradient(circle at 100% 100%, transparent .48rem, var(--key) .5rem) 100% 0 / .5rem .5rem no-repeat; transition: transform .27s ease-out;}
+.btn-apply span {position: relative; display: block; line-height: 4rem; transition: transform .27s ease-out;}
+.header::before {content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: .75rem; border-radius: 0 0 .625rem .625rem; background: var(--key); transform: translateY(-101%); transition: transform .27s ease-out; pointer-events: none;}
 .scrolled .nav {opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s linear .45s;}
 .scrolled .btn-burger {left: 50%;}
 
@@ -157,16 +158,15 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .stage {position: relative; height: 42.6875rem; margin-top: 1.5rem;}
 .disc {position: absolute; border-radius: 50%;}
 .stage .disc {left: 50%; top: 0; width: 95rem; height: 95rem; margin-left: -47.5rem; background: var(--sky2);}
-.round {position: absolute; left: 50%; bottom: 0; width: 42.6875rem; height: 48rem; margin-left: -21.34rem; border-radius: 0 0 21.34rem 21.34rem; overflow: hidden;}
-.round::before {content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 42.6875rem; border-radius: 50%; background: var(--sky3);}
-.round img {position: absolute; left: 50%; bottom: 0; width: 36rem; opacity: 0; transform: translateX(-50%); transition: opacity 1.4s var(--ease);}
+.round {position: absolute; left: 50%; bottom: 0; width: 42.6875rem; height: 42.6875rem; margin-left: -21.34rem; border-radius: 50%; overflow: hidden; background: var(--sky3);}
+.round img {position: absolute; height: auto; opacity: 0; transition: opacity 1.4s var(--ease);}
 .round img.on {opacity: 1;}
-.round .cut-intake {width: 39rem; bottom: 4rem;}
-.round .cut-adopt {width: 41rem; bottom: 6rem;}
-.round .cut-rescue {width: 37rem; bottom: 4rem;}
-.round .cut-detective {width: 43rem; bottom: 0;}
-.round .cut-hotel {width: 37rem; margin-left: 2.8rem; bottom: 5.4rem;}
-.round .cut-cleaning {width: 32rem; margin-left: 3rem;}
+.round .cut-intake {left: 7.5%; top: 3.5%; width: 82.2%;}
+.round .cut-adopt {left: 3.6%; top: 10.5%; width: 89.8%;}
+.round .cut-rescue {left: 14.1%; top: 15.3%; width: 73.1%;}
+.round .cut-detective {left: 3%; bottom: 0; width: 94%;}
+.round .cut-hotel {left: 4%; top: 2%; width: 103%; max-width: none;}
+.round .cut-cleaning {left: 19%; bottom: -2%; width: 63%;}
 .count {position: absolute; left: 2rem; top: 0; display: flex; font-family: "Pretendard-Black", sans-serif; font-size: 5rem; line-height: 1; letter-spacing: -.04em;}
 .digits {position: relative; display: block; width: .7em; height: 1em; overflow: hidden;}
 .digits b {position: absolute; left: 0; top: 0; line-height: 1; transform: translateY(102%); transition: none;}
@@ -204,22 +204,24 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .steps h2 {position: absolute; left: 0; top: 50%; width: 100%; margin-top: -3rem; font-size: 4.9rem; line-height: 1.2; letter-spacing: -.05em; text-align: center;}
 .steps .note {text-wrap: balance; position: absolute; left: 0; bottom: 5.4rem; width: 100%; font-family: "Pretendard-Bold", sans-serif; text-align: center;}
 .steps .apply {position: absolute; right: 8.5rem; bottom: 2rem;}
-.mark {position: absolute; z-index: 5; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--cream); font-family: "Pretendard-Bold", sans-serif; font-size: var(--t2); transition: background .3s ease-in; pointer-events: none;}
+.mark {position: absolute; left: 1em; top: 1em; z-index: 2; display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--sky2); color: var(--key); font-family: "Pretendard-Black", sans-serif; font-size: 1.35em; line-height: 1; transition: background .3s ease-in;}
 .mark.on {background: var(--ball);}
-.m1 {left: 10%; top: 60%;}
-.m2 {left: 27%; top: 6.25rem;}
-.m3 {left: 66.5%; top: 32%;}
-.m4 {left: 96%; top: 12.5rem;}
 .runway {height: 400vh;}
 .runway i {display: block; height: 100vh;}
 .step-slider {position: static; overflow: visible;}
 .card {width: auto; height: auto; font-size: min(1rem, 1.78vh);}
-.paper {position: relative; display: flex; flex-direction: column; width: 28.125em; height: 32.5em; padding: 1.9em .25em .25em; border-radius: .25em; background: #FBFBF7; box-shadow: -3px 4px 14px rgba(0,69,122,.16); color: var(--ink); text-align: center;}
+@media (min-width: 1025px) {
+  .card {position: absolute; top: 0; z-index: 1;}
+  .c1 {left: calc(50% - 42.25em);}
+  .c2 {left: calc(50% - 22.25em);}
+  .c3 {left: calc(50% - 2.25em);}
+  .c4 {left: calc(50% + 17.75em);}
+}
+.paper {position: relative; display: flex; flex-direction: column; width: 24.5em; height: 32.5em; padding: 1.9em .25em .25em; border-radius: .25em; background: #FBFBF7; box-shadow: -3px 4px 14px rgba(0,69,122,.16); color: var(--ink); text-align: center;}
 .tag {position: absolute; left: 50%; top: -1.55em; display: none; padding: .35em .9em 0; border-radius: .4em .4em 0 0; background: #FBFBF7; font-size: max(.8em, 11px); transform: translateX(-50%);}
 .c1 .tag {display: block;}
 .paper h3 {font-size: 2.9em; line-height: 1.14; letter-spacing: -.05em;}
-.paper .no {margin-top: .35em; font-family: "Pretendard-Black", sans-serif; font-size: 2.6em; line-height: 1.1;}
-.paper .desc {width: 24em; margin: .5em auto 0; font-size: max(.95em, 12px); line-height: 1.45;}
+.paper .desc {width: 17.5em; margin: .9em auto 0; font-size: max(.95em, 12px); line-height: 1.45; text-wrap: balance;}
 .pic {position: relative; flex: 1; margin-top: 1em; border-radius: .19em; background: #DFEBF4;}
 .pic img {position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 105%; transform: translateX(-50%);}
 .c2 .pic {background: #CCE1F2;}
@@ -399,8 +401,8 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .btn:hover span::after, .box:hover + .btn span::after {opacity: 0; transform: translateX(4rem);}
   .more:hover {transform: rotate(6deg);}
   .nav a:hover span::after, .dep2 a:hover::after, .f-nav a:hover::after, .f-info a:hover::after {left: 0; width: 100%;}
-  .btn-apply:hover::before, .btn-apply:hover span {transform: translateY(.75rem);}
-  .btn-apply:hover::after {opacity: 1; transform: translateY(.9rem) scaleX(.72);}
+  .btn-apply:hover::before, .btn-apply:hover::after, .btn-apply:hover span {transform: translateY(.75rem);}
+  .header:has(.btn-apply:hover)::before {transform: none;}
   .btn-burger:hover i:nth-child(1) {transform: translateY(-1px);}
   .btn-burger:hover i:nth-child(2) {transform: translateY(1px);}
   .menu-open .btn-burger:hover i:nth-child(1) {transform: translateY(3px) rotate(12deg);}
@@ -442,7 +444,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .btn-menu {display: block; padding: .5rem 0;}
   .btn-menu, .btn-apply {font-family: "Pretendard-Bold", sans-serif; font-size: .875rem;}
   .btn-apply {align-self: center; width: auto; height: auto; padding: .5rem 0; color: var(--key);}
-  .btn-apply::before, .btn-apply::after {display: none;}
+  .btn-apply::before, .btn-apply::after, .header::before {display: none;}
   .btn-apply span {line-height: inherit;}
 
   .menu {height: 100vh; height: 100dvh; z-index: 510; overflow-y: auto; transform: translateY(-102%);}
@@ -492,14 +494,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .service .arrow {margin-top: 1.25rem;}
   .stage {height: 37rem;}
   .stage .disc {width: 41.375rem; height: 41.375rem; margin-left: -20.69rem;}
-  .round {bottom: auto; top: -2.6rem; width: 21.4375rem; height: 24.0375rem; margin-left: -10.72rem; border-radius: 0 0 10.72rem 10.72rem;}
-  .round::before {height: 21.4375rem;}
-  .round .cut-intake {width: 19.6rem; bottom: 2rem;}
-  .round .cut-adopt {width: 20.6rem; bottom: 3rem;}
-  .round .cut-rescue {width: 18.6rem; bottom: 2rem;}
-  .round .cut-detective {width: 21.4rem;}
-  .round .cut-hotel {width: 18.6rem; margin-left: 1.4rem; bottom: 2.7rem;}
-  .round .cut-cleaning {width: 16rem; margin-left: 1.5rem;}
+  .round {bottom: auto; top: 0; width: 21.4375rem; height: 21.4375rem; margin-left: -10.72rem;}
   .rotor {display: none;}
   .count {left: auto; right: 1rem; top: 26.4rem; z-index: 2; font-size: 2.9rem;}
   .mo-arrow {position: absolute; top: 20.4rem; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;}
@@ -518,14 +513,13 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .steps .sticky {position: relative; height: auto; padding: 5rem 0 4rem;}
   .steps .disc {width: 41.375rem; height: 41.375rem; margin-left: -20.69rem;}
   .steps .sticky::before {content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 24rem; background: var(--sky2);}
-  .mark, .runway {display: none;}
+  .runway {display: none;}
   .steps h2 {position: relative; top: 0; margin: 0; font-size: 2.35rem;}
   .step-slider {position: relative; margin-top: 3.4rem;}
   .card {width: 20.5rem; font-size: 1rem;}
   .paper {width: 100%; height: 24.4rem; padding-top: 1.25rem;}
   .tag {display: block; top: -1.6rem; font-size: .8125rem;}
   .paper h3 {font-size: 2rem;}
-  .paper .no {font-size: 1.8rem;}
   .paper .desc {width: 17.5rem; font-size: .875rem;}
   .steps .note {position: relative; bottom: 0; width: 17.875rem; margin: 1.5rem auto 0; font-size: .9375rem;}
   .steps .apply {position: relative; right: auto; bottom: auto; display: flex; width: max-content; margin: 2.2rem auto 0;}

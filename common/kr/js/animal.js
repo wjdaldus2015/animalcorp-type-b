@@ -251,10 +251,6 @@ $(function () {
     const r = decor.getBoundingClientRect();
     gsap.to(decor, {x: (e.clientX - r.x) / 30, y: (e.clientY - r.y) / 30, duration: 1});
   });
-  inView(".steps", (e) => {
-    const r = ratio(e);
-    document.querySelectorAll(".mark").forEach((el, i) => gsap.to(el, {xPercent: (r.x / 2) * (i % 2 ? 1 : -1), yPercent: (r.y / 2) * (i % 2 ? 1 : -1), duration: 1.6}));
-  });
   inView(".ask", (e) => {
     const r = ratio(e);
     document.querySelectorAll(".ask-balls .ball").forEach((el, i) => gsap.to(el, {xPercent: (r.x / 5) * (i % 2 ? 1 : -1) + i * (i % 2 ? 2 : -2), yPercent: (r.y / 5) * (i % 2 ? 1 : -1) + i * (i % 2 ? 2 : -2), duration: 1.6}));
@@ -267,17 +263,17 @@ $(function () {
   /* [ 폭별 스크롤 연출 ] */
   const media = gsap.matchMedia();
   const CARDS = [
-    {left: 1.5, top: 3.6, rotate: -3.077},
-    {left: 21.25, top: 4.75, rotate: -1.206},
-    {left: 39.375, top: 7.125, rotate: -4.402},
-    {left: 58.75, top: 8.75, rotate: 6.321},
+    {top: 3.6, rotate: -3.077},
+    {top: 4.75, rotate: -1.206},
+    {top: 7.125, rotate: -4.402},
+    {top: 8.75, rotate: 6.321},
   ];
   media.add("(min-width: 1025px)", () => {
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
     const $marks = $(".mark");
     const mark = (n) => $marks.removeClass("on").filter(".m" + n).addClass("on");
     gsap.utils.toArray(".card").forEach((card, i) => {
-      gsap.set(card, {position: "absolute", left: CARDS[i].left + "rem", top: 0, zIndex: 1, y: window.innerHeight + rem() * 2});
+      gsap.set(card, {y: window.innerHeight + rem() * 2});
       gsap.fromTo(card, {y: () => window.innerHeight + rem() * 2, rotate: 0}, {
         y: () => Math.min(rem(), window.innerHeight * 0.0178) * CARDS[i].top,
         rotate: CARDS[i].rotate,
@@ -297,6 +293,7 @@ $(function () {
     gsap.from(".ad-card", {scrollTrigger: {trigger: ".ad-list", start: "top 97%", once: true}, stagger: 0.05, y: 150, opacity: 0.8, duration: 1.2, ease: "power2.out", clearProps: "all"});
   });
   media.add("(max-width: 1024px)", () => {
+    gsap.set(".card", {clearProps: "all"});
     const stepSwiper = new Swiper(".step-slider", {slidesPerView: "auto", centeredSlides: true, spaceBetween: 10, speed: 800});
     if (!reduce) gsap.utils.toArray(".ad-card").forEach((el) => gsap.from(el, {scrollTrigger: {trigger: el, start: "top bottom", once: true}, y: 40, opacity: 0, duration: 0.6, clearProps: "all"}));
     return () => stepSwiper.destroy(true, true);
