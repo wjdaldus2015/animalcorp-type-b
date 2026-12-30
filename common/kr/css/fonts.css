@@ -73,31 +73,6 @@
   font-style: normal;
 }
 
-/* HDHyundaiOTF */
-@font-face {
-  font-family: "HDfont-Bold";
-  src: url(../font/HDHyundaiOTF-Bold.eot);
-  src: url(../font/HDHyundaiOTF-Bold.eot?#iefix) format("embedded-opentype"), url(../font/HDHyundaiOTF-Bold.woff) format("woff"), url(../font/HDHyundaiOTF-Bold.ttf) format("truetype");
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "HDfont-Medium";
-  src: url(../font/HDHyundaiOTF-Medium.eot);
-  src: url(../font/HDHyundaiOTF-Medium.eot?#iefix) format("embedded-opentype"), url(../font/HDHyundaiOTF-Medium.woff) format("woff"), url(../font/HDHyundaiOTF-Medium.ttf) format("truetype");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "HDfont-Light";
-  src: url(../font/HDHyundaiOTF-Light.eot);
-  src: url(../font/HDHyundaiOTF-Light.eot?#iefix) format("embedded-opentype"), url(../font/HDHyundaiOTF-Light.woff) format("woff"), url(../font/HDHyundaiOTF-Light.ttf) format("truetype");
-  font-weight: 300;
-  font-style: normal;
-}
-
 /* inter */
 @font-face {
   font-family: "inter-EB";
