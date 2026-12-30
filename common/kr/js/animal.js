@@ -2,7 +2,6 @@
 $(function () {
   const SERVICE_DELAY = 5; // 서비스 자동 넘김(초)
   const SMOOTH = 0.1; // 휠 스크롤 부드러움(0~1, 작을수록 느림)
-  const LINE_ROTATE = 30; // 문장 등장 회전 각도
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pcQuery = window.matchMedia("(min-width: 1025px)");
@@ -14,7 +13,7 @@ $(function () {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize: true});
 
-  /* [ 문장 등장 : 줄 단위로 나눠 아래에서 회전하며 올라옴 ] */
+  /* [ 문장 등장 : 줄 단위로 나눠 아래에서 차례로 올라옴 ] */
   const splitLines = (el) => {
     const text = el.textContent.trim();
     el.innerHTML = text.split(/\s+/).map((w) => `<span style="display:inline-block">${w}</span>`).join(" ");
@@ -33,7 +32,7 @@ $(function () {
   const lineIn = (el) => {
     gsap.set(el, {opacity: 1});
     const split = splitLines(el);
-    gsap.from(split.items, {yPercent: 100, rotate: LINE_ROTATE, transformOrigin: "left", stagger: 0.15, duration: 0.8, ease: "power4.out", onComplete: split.restore});
+    gsap.from(split.items, {yPercent: 110, stagger: 0.12, duration: 0.9, ease: "power3.out", onComplete: split.restore});
   };
   const upIn = (el, delay = 0) => gsap.fromTo(el, {yPercent: 28, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1.2, delay, ease: "power2.out", clearProps: "transform"});
 
@@ -42,22 +41,22 @@ $(function () {
     document.querySelectorAll("[data-up]").forEach((el) => ScrollTrigger.create({trigger: el, start: "top bottom", once: true, onEnter: () => upIn(el)}));
     document.querySelectorAll("[data-line]").forEach((el) => ScrollTrigger.create({trigger: el, start: "top 95%", once: true, onEnter: () => lineIn(el)}));
     gsap.fromTo(".hero .ln", {yPercent: 28, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: "power2.out"});
-    gsap.fromTo(".figure", {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 1.4, ease: "power3.out"});
+    gsap.fromTo(".figure", {x: isPc() ? 90 : 0, y: isPc() ? 0 : 50, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out"});
     gsap.fromTo(".hero .sub", {opacity: 0}, {opacity: 1, duration: 1, delay: 0.75});
     gsap.fromTo(".hero .sns li", {opacity: 0, yPercent: 50}, {opacity: 1, yPercent: 0, stagger: 0.2, duration: 1.4, ease: "power3.out"});
   };
   const startPage = () => {
     initReveal();
-    gsap.to(".hero .tit b", {rotate: -13, duration: reduce ? 0 : 0.5, delay: reduce ? 0 : 1.6, ease: "bounce.out"});
+    if (reduce) gsap.set(".hero .tit b", {rotate: -9});
+    else gsap.to(".hero .tit b", {keyframes: {rotate: [0, -16, 12, -14, 8, -9]}, duration: 1.4, delay: 1.3, ease: "sine.inOut"});
     ScrollTrigger.refresh();
   };
 
   /* [ intro ] */
   const $intro = $(".intro");
-  const closeIntro = (x, y) => {
+  const closeIntro = () => {
     gsap.timeline()
-      .set($intro[0], {"--x": x + "px", "--y": y + "px"})
-      .to($intro[0], {"--r": Math.hypot(window.innerWidth, window.innerHeight) + "px", duration: 1.3, ease: "power2.inOut", onStart: () => gsap.delayedCall(0.4, startPage)})
+      .to($intro[0], {yPercent: -100, borderRadius: "0 0 50% 50% / 0 0 22% 22%", duration: 1.1, ease: "power3.inOut", onStart: () => gsap.delayedCall(0.45, startPage)})
       .add(() => {
         $html.removeClass("intro-on");
         $intro.remove();
@@ -69,45 +68,23 @@ $(function () {
   } else {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
-    gsap.fromTo($intro.find(".intro-tit"), {xPercent: -60, opacity: 0}, {xPercent: 0, opacity: 1, duration: 0.7});
-    gsap.fromTo(".intro-txt", {xPercent: -100, opacity: 0}, {xPercent: 0, opacity: 1, duration: 0.7, delay: 0.2});
-
-    if (!isPc()) {
-      const load = {v: 0};
-      gsap.to(load, {
-        v: 100, duration: 2, ease: "none",
-        onUpdate: () => $intro.find(".num").text(Math.round(load.v)),
-        onComplete: () => {
-          gsap.to($intro.find("p"), {xPercent: -30, opacity: 0, duration: 0.4, delay: 0.3});
-          gsap.delayedCall(0.5, () => closeIntro(window.innerWidth / 2, window.innerHeight / 2));
-        },
-      });
-    } else {
-      const $ball = $(".intro-ball");
-      const half = $ball.outerWidth() / 2;
-      const pos = {x: window.innerWidth * 0.72, y: window.innerHeight * 0.63};
-      let done = false;
-      gsap.set($ball, {x: pos.x - half, y: pos.y - half});
-      const move = (e) => {
-        pos.x = e.clientX;
-        pos.y = e.clientY;
-        gsap.to($ball, {x: pos.x + 20 - half, y: pos.y + 20 - half, duration: 0.5});
-      };
-      const enter = () => {
-        if (done) return;
-        done = true;
-        $(window).off(".intro");
-        gsap.killTweensOf($ball);
-        gsap.timeline()
-          .to($intro.find("p"), {xPercent: -30, opacity: 0, duration: 0.4})
-          .to($ball, {x: pos.x - half, y: window.innerHeight * 0.72, rotate: 160, duration: 1.2, ease: "bounce.out"}, "<")
-          .to($ball, {scale: 0, opacity: 0, duration: 0.3}, "+=.05")
-          .add(() => closeIntro(pos.x, window.innerHeight * 0.72 + half));
-      };
-      $(window).on("mousemove.intro", (e) => move(e.originalEvent)).on("click.intro wheel.intro touchstart.intro", enter).on("keydown.intro", (e) => {
-        if (e.key !== "Tab") enter();
-      });
-    }
+    // 공이 통통 튀며 지나간 뒤 화면이 위로 걷힘
+    const $ball = $(".intro-ball");
+    const HOP = 0.36;
+    const floor = window.innerHeight * 0.89 - $ball.outerHeight();
+    let done = false;
+    const enter = () => {
+      if (done) return;
+      done = true;
+      $(window).off(".intro");
+      closeIntro();
+    };
+    gsap.fromTo($intro.find("p"), {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: "power2.out"});
+    gsap.fromTo($ball, {x: -$ball.outerWidth()}, {x: window.innerWidth, rotate: 540, duration: HOP * 6, ease: "none", delay: 0.3, onComplete: enter});
+    gsap.fromTo($ball, {y: floor}, {y: floor - window.innerHeight * 0.1, duration: HOP, ease: "power2.out", yoyo: true, repeat: 5, delay: 0.3});
+    $(window).on("click.intro wheel.intro touchstart.intro", enter).on("keydown.intro", (e) => {
+      if (e.key !== "Tab") enter();
+    });
   }
 
   /* [ 부드러운 휠 스크롤 : PC 마우스, 트랙패드 ] */
@@ -181,49 +158,23 @@ $(function () {
   const $digits = $(".digits b");
   const $photos = $(".round img");
   const TOTAL = $names.length;
-  const rotor = document.querySelector(".rotor-in");
-  const slots = gsap.utils.toArray(".rotor button");
-  const icon = (i) => $names.eq(mod(i, TOTAL)).data("icon");
+  const $tabs = $(".tabs button");
   let current = 0;
-  let turn = 0;
-  let turning = false;
 
   const swap = ($list, i) => $list.removeClass("out").filter(".on").removeClass("on").addClass("out").end().eq(i).removeClass("out").addClass("on");
-  // p0 왼쪽(현재), p1 위(이전), p2 오른쪽(화면 밖), p3 아래(다음)
-  const placeSlots = () => {
-    slots.forEach((el, s) => {
-      const p = mod(s + turn, 4);
-      const hidden = p === 2;
-      el.classList.toggle("cur", p === 0);
-      el.tabIndex = hidden ? -1 : 0;
-      hidden ? el.setAttribute("aria-hidden", "true") : el.removeAttribute("aria-hidden");
-      if (!hidden) {
-        let blind = el.querySelector(".blind");
-        if (!blind) blind = el.appendChild(Object.assign(document.createElement("span"), {className: "blind"}));
-        blind.textContent = p === 1 ? "이전 서비스" : "다음 서비스";
-      }
-    });
-  };
-  const moveService = (dir) => {
-    if (turning) return;
-    turning = true;
-    const outside = slots.find((el, s) => mod(s + turn, 4) === 2);
-    outside.querySelector("img").src = icon(current + dir * 2);
-    current = mod(current + dir, TOTAL);
-    turn += dir;
+  const showService = (i) => {
+    if (i === current) return;
+    current = i;
     swap($names, current);
     swap($digits, current);
     $photos.removeClass("on").eq(current).addClass("on");
+    $tabs.removeClass("on").attr("aria-pressed", false).eq(current).addClass("on").attr("aria-pressed", true);
     $(".stage .more").attr("href", $names.eq(current).data("url"));
-    placeSlots();
-    gsap.timeline({defaults: {duration: reduce ? 0 : 0.7}, onComplete: () => (turning = false)})
-      .to(rotor, {rotate: 90 * turn})
-      .to(slots, {rotate: -90 * turn}, "<");
     fill.restart(true);
     if (paused) fill.pause(0);
   };
   let paused = reduce;
-  const fill = gsap.fromTo(".line em", {scaleX: 0}, {scaleX: 1, duration: SERVICE_DELAY, ease: "none", paused, onComplete: () => moveService(1)});
+  const fill = gsap.fromTo(".line em", {scaleX: 0}, {scaleX: 1, duration: SERVICE_DELAY, ease: "none", paused, onComplete: () => showService(mod(current + 1, TOTAL))});
   const $play = $(".play").on("click", () => {
     paused = !paused;
     paused ? fill.pause() : fill.play();
@@ -231,66 +182,35 @@ $(function () {
   });
   const setPlay = () => $play.toggleClass("paused", paused).find(".blind").text(paused ? "자동 넘김 재생" : "자동 넘김 정지");
   setPlay();
-  placeSlots();
-  $(slots).on("click", function () {
-    moveService(mod(slots.indexOf(this) + turn, 4) === 1 ? -1 : 1);
-  });
-  $(".mo-arrow.prev").on("click", () => moveService(-1));
-  $(".mo-arrow.next").on("click", () => moveService(1));
-
-  /* [ 마우스 따라 움직이는 요소 ] */
-  const inView = (sel, fn) => {
-    const el = document.querySelector(sel);
-    let on = false;
-    new IntersectionObserver((en) => (on = en[0].isIntersecting)).observe(el);
-    if (!reduce) window.addEventListener("mousemove", (e) => on && isPc() && fn(e, el));
-  };
-  const ratio = (e) => ({x: (e.clientX / window.innerWidth) * 100 - 50, y: (e.clientY / window.innerHeight) * 100 - 50});
-  const decor = document.querySelector(".service .decor");
-  inView(".service", (e) => {
-    const r = decor.getBoundingClientRect();
-    gsap.to(decor, {x: (e.clientX - r.x) / 30, y: (e.clientY - r.y) / 30, duration: 1});
-  });
-  inView(".ask", (e) => {
-    const r = ratio(e);
-    document.querySelectorAll(".ask-balls .ball").forEach((el, i) => gsap.to(el, {xPercent: (r.x / 5) * (i % 2 ? 1 : -1) + i * (i % 2 ? 2 : -2), yPercent: (r.y / 5) * (i % 2 ? 1 : -1) + i * (i % 2 ? 2 : -2), duration: 1.6}));
-  });
-  inView(".insta", (e, el) => {
-    const r = el.getBoundingClientRect();
-    gsap.to(".photos li", {x: (e.clientX - r.width / 2) / 25, y: (e.clientY - r.top - r.height / 2) / 25, duration: 0.8});
+  $tabs.on("click", function () {
+    showService($tabs.index(this));
   });
 
   /* [ 폭별 스크롤 연출 ] */
   const media = gsap.matchMedia();
+  // 카드 묶음이 올라온 뒤 좌우로 펼쳐짐 (dx: 가운데까지 거리 em, top: 펼친 뒤 높이 em)
   const CARDS = [
-    {top: 3.6, rotate: -3.077},
-    {top: 4.75, rotate: -1.206},
-    {top: 7.125, rotate: -4.402},
-    {top: 8.75, rotate: 6.321},
+    {dx: 32.4, top: 11, tilt: -10},
+    {dx: 10.8, top: 13.4, tilt: -3},
+    {dx: -10.8, top: 11, tilt: 4},
+    {dx: -32.4, top: 13.4, tilt: 11},
   ];
   media.add("(min-width: 1025px)", () => {
-    const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const cards = gsap.utils.toArray(".card");
+    const em = () => parseFloat(getComputedStyle(cards[0]).fontSize);
     const $marks = $(".mark");
-    const mark = (n) => $marks.removeClass("on").filter(".m" + n).addClass("on");
-    gsap.utils.toArray(".card").forEach((card, i) => {
-      gsap.set(card, {y: window.innerHeight + rem() * 2});
-      gsap.fromTo(card, {y: () => window.innerHeight + rem() * 2, rotate: 0}, {
-        y: () => Math.min(rem(), window.innerHeight * 0.0178) * CARDS[i].top,
-        rotate: CARDS[i].rotate,
-        ease: "none",
-        scrollTrigger: {
-          trigger: document.querySelectorAll(".runway i")[i],
-          start: "top bottom",
-          end: "bottom bottom",
-          scrub: true,
-          invalidateOnRefresh: true,
-          onEnter: () => mark(i + 1),
-          onLeaveBack: () => mark(i),
-        },
-      });
+    const tl = gsap.timeline({
+      defaults: {ease: "power1.inOut"},
+      scrollTrigger: {
+        trigger: ".runway", start: "top 150%", end: "bottom bottom", scrub: 0.4, invalidateOnRefresh: true,
+        onUpdate: (st) => $marks.each((i, el) => el.classList.toggle("on", st.progress > 0.55 + i * 0.1)),
+      },
     });
+    tl.fromTo(cards, {x: (i) => CARDS[i].dx * em(), y: () => window.innerHeight + em() * 4, rotate: 0}, {y: () => em() * 12, rotate: (i) => CARDS[i].tilt, duration: 1, stagger: 0.12})
+      .to(cards, {x: 0, y: (i) => CARDS[i].top * em(), rotate: 0, duration: 1.2}, ">.1")
+      .to({}, {duration: 0.5});
     if (reduce) return;
-    gsap.from(".ad-card", {scrollTrigger: {trigger: ".ad-list", start: "top 97%", once: true}, stagger: 0.05, y: 150, opacity: 0.8, duration: 1.2, ease: "power2.out", clearProps: "all"});
+    gsap.from(".ad-card", {scrollTrigger: {trigger: ".ad-list", start: "top 97%", once: true}, stagger: 0.12, y: 70, rotate: (i) => [-3, 2, -2][i], opacity: 0, duration: 1, ease: "power3.out", clearProps: "all"});
   });
   media.add("(max-width: 1024px)", () => {
     gsap.set(".card", {clearProps: "all"});
@@ -302,6 +222,7 @@ $(function () {
     const scrub = {trigger: ".story .top", start: "top bottom", end: "center center", scrub: true};
     gsap.to(".side.left", {yPercent: 50, ease: "none", scrollTrigger: {...scrub}});
     gsap.to(".side.right", {yPercent: -50, ease: "none", scrollTrigger: {...scrub}});
+    gsap.from(".ask-balls .ball", {scrollTrigger: {trigger: ".ask", start: "top 55%", once: true}, y: -window.innerHeight * 0.7, rotate: -200, opacity: 0, duration: 1.5, stagger: 0.09, ease: "bounce.out"});
     gsap.from(".sun-disc", {yPercent: -45, opacity: 0, ease: "none", scrollTrigger: {trigger: ".sun-disc", start: "bottom 95%", end: "bottom center", scrub: true}});
     gsap.from(".arc", {y: -120, opacity: 0, duration: 0.8, scrollTrigger: {trigger: ".arc", start: "top 95%", once: true}});
     gsap.fromTo(".story .end", {y: -40}, {y: 0, ease: "none", scrollTrigger: {trigger: ".story .end", start: "top bottom", end: "top 40%", scrub: true}});
@@ -366,8 +287,8 @@ $(function () {
     closeModal();
   });
 
-  /* [ 갤러리 : 모바일에서 이어지도록 복제 ] */
-  $(".photos li").clone().attr("aria-hidden", "true").addClass("copy").appendTo(".photos ul");
+  /* [ 갤러리 : 끊김 없이 흐르도록 복제 ] */
+  $(".photos li").clone().attr("aria-hidden", "true").addClass((i) => (i % 2 ? "copy" : "copy even")).appendTo(".photos ul");
 
   /* [ quick menu ] */
   const $quick = $(".quick");

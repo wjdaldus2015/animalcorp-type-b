@@ -52,18 +52,17 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 
 /* 점 버튼 */
 .btn {position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 10.9375rem; height: 3.3125rem; padding: 0 1.6rem; border-radius: 9.375rem; overflow: hidden; background: var(--key); color: var(--cream2); font-family: "Pretendard-ExtraBold", sans-serif; font-size: 1.25rem; line-height: 1; white-space: nowrap; transition: transform .2s ease-in, background .2s ease-in;}
-.btn span {position: relative; transition: transform .2s ease-in;}
-.btn span::before, .btn span::after {content: ""; position: absolute; top: 50%; width: .4rem; height: .4rem; margin-top: -.2rem; border-radius: 50%; background: currentColor; transition: transform .2s ease-in, opacity .2s ease-in;}
-.btn span::before {right: calc(100% + .5rem); opacity: 0; transform: translateX(-4rem);}
+.btn span {position: relative;}
+@keyframes hop {0%, 100% {transform: none;} 30% {transform: translateY(-.7rem) scale(1.15);} 60% {transform: none;} 80% {transform: translateY(-.25rem);}}
+.btn span::after {content: ""; position: absolute; top: 50%; width: .4rem; height: .4rem; margin-top: -.2rem; border-radius: 50%; background: currentColor;}
 .btn span::after {left: calc(100% + .5rem);}
 .btn:active {background: var(--key-dark);}
 
 /* ---------- intro ---------- */
-.intro {--x: 50vw; --y: 50vh; --r: -2px; position: fixed; inset: 0; z-index: 1000; display: none; background: var(--sky2); cursor: pointer; -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px)); mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));}
+.intro {position: fixed; inset: 0; z-index: 1000; display: none; background: var(--sky2); cursor: pointer; overflow: hidden;}
 .intro-on, .menu-lock {overflow: hidden;}
 .intro-on .intro {display: block;}
 .intro-tit {position: absolute; left: 0; top: 50%; width: 100%; margin-top: -1.53em; font-family: "Pretendard-Black", sans-serif; font-size: 6.5rem; line-height: 1.02; letter-spacing: -.04em; text-align: center;}
-.intro-tit.mo {display: none;}
 .intro-txt {position: absolute; left: 0; bottom: 1.5rem; width: 100%; font-size: var(--t2); text-align: center;}
 .intro-ball {position: absolute; left: 0; top: 0; width: 4.7rem; height: 4.7rem;}
 .intro-ball .ball {position: relative; font-size: .47rem;}
@@ -93,20 +92,14 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 /* 전체메뉴 */
 .menu-dim {position: fixed; inset: 0; z-index: 480; background: var(--sky); opacity: 0; visibility: hidden; transition: opacity .6s linear, visibility 0s linear .6s;}
 .menu {position: fixed; left: 0; top: 0; z-index: 490; width: 100%; height: 22rem; background: var(--cream); transform: translateY(-50rem); visibility: hidden; transition: transform 1s var(--ease), visibility 0s linear 1s;}
-.scallop {position: absolute; width: 29.3125rem; height: 29.3125rem; border-radius: 50%; background: var(--cream);}
-.scallop:nth-child(1) {left: -9.0625rem; top: -2.375rem;}
-.scallop:nth-child(2) {left: 11.0625rem; top: 3.25rem;}
-.scallop:nth-child(3) {left: 30.375rem; top: 9.3rem;}
-.scallop:nth-child(4) {right: 7.5rem; top: 5.375rem;}
-.scallop:nth-child(5) {right: -6.5625rem; top: -5.0625rem;}
+.wave {position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 7rem; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: var(--cream);}
 .menu-top {display: none;}
 .menu nav {position: relative; padding: 7rem 4rem 0;}
 .menu-list {display: grid; grid-template-columns: repeat(5, max-content); justify-content: space-between; max-width: 74rem; margin: 0 auto;}
 .menu-list > li {opacity: 0; transform: translateY(3rem); transition: opacity .3s, transform .3s;}
 .dep1 {position: relative; display: inline-block; font-family: "Pretendard-Black", sans-serif; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em;}
 .dep1 .ball {width: 10em; height: 10em; font-size: .22rem; opacity: 0; transition: opacity .4s var(--ease);}
-.dep1 .ball:nth-of-type(1) {left: -9em; bottom: -3em;}
-.dep1 .ball:nth-of-type(2) {right: -8em; top: -5em;}
+.dep1 .ball {right: -12em; bottom: 3em;}
 .dep2 {margin-top: 1rem;}
 .dep2 li + li {margin-top: .35rem;}
 .dep2 a {display: inline-block; font-size: max(.95rem, 13px);}
@@ -130,15 +123,16 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 /* ---------- hero ---------- */
 .sky-wrap {position: relative; background: var(--sky); overflow-x: clip;}
 .hero {z-index: 1; height: 78.125rem; background: var(--cream);}
-.hero .tit {position: absolute; z-index: 1; font-size: 8.6rem; line-height: 1.06; letter-spacing: -.05em;}
-.hero .t1 {left: 2rem; top: 6.6rem;}
-.hero .t2 {right: 2rem; top: 14.6rem; text-align: right;}
-.hero .tit b {display: inline-block;}
-.hero .sub {position: absolute; right: 2.4rem; top: 11.2rem; z-index: 1; font-family: "Pretendard-Bold", sans-serif; font-size: var(--t2); line-height: 1.35; text-align: right;}
-.figure {position: absolute; left: 45rem; top: 5.4rem; z-index: 2; width: 48.6rem; margin-left: -23.6rem; pointer-events: none;}
+.hero h1 {position: absolute; left: 4.5rem; top: 18.6rem; z-index: 3;}
+.hero .tit {display: block; font-size: 6.6rem; line-height: 1.16; letter-spacing: -.055em; white-space: nowrap;}
+.hero .ln {display: inline-block;}
+.hero .tit b {display: inline-block; transform-origin: 50% 90%;}
+.hero .sub {position: absolute; left: 4.9rem; top: 15.4rem; z-index: 3; font-family: "Pretendard-Bold", sans-serif; font-size: 1.35rem; line-height: 1.35;}
+.hero .sub br {display: none;}
+.figure {position: absolute; left: 43.5rem; top: 5.4rem; z-index: 2; width: 48.6rem; pointer-events: none;}
 .figure img {width: 100%; height: auto; transform-origin: 50% 100%; animation: breathe 5s ease-in-out infinite;}
 @keyframes breathe {50% {transform: scale(1.006, 1.014);}}
-.hero .sns {position: absolute; left: 2rem; top: 41rem; z-index: 3;}
+.hero .sns {position: absolute; left: 4.9rem; top: 37.6rem; z-index: 3;}
 .hero > .ball {z-index: 3;}
 .hero > .b1 {left: -3rem; top: 54rem; font-size: 3.4rem;}
 .hero > .b2 {left: 48.5rem; top: 52.4rem; font-size: 3.8rem;}
@@ -151,79 +145,75 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 
 /* ---------- 주요 서비스 ---------- */
 .service {padding-top: 40rem;}
-.service h2 {font-size: 19.4rem; line-height: 1; letter-spacing: -.055em; text-align: center; white-space: nowrap;}
+.service h2 {padding-left: 4.5rem; font-size: 11rem; line-height: 1; letter-spacing: -.055em; white-space: nowrap;}
 .service h2 br {display: none;}
-.service .decor {left: 41%; top: 39.6rem; z-index: 2; font-size: .47rem;}
-.service .arrow {margin: 2rem auto 0;}
-.stage {position: relative; height: 42.6875rem; margin-top: 1.5rem;}
+.service .decor {left: 57rem; top: 45.6rem; z-index: 2; font-size: .47rem; animation: bound 1.1s cubic-bezier(.3, 0, .7, 1) infinite alternate;}
+@keyframes bound {from {transform: none;} to {transform: translateY(-4.5rem) rotate(80deg);}}
+.stage {position: relative; height: 42.6875rem; margin-top: 3rem;}
 .disc {position: absolute; border-radius: 50%;}
 .stage .disc {left: 50%; top: 0; width: 95rem; height: 95rem; margin-left: -47.5rem; background: var(--sky2);}
-.round {position: absolute; left: 50%; bottom: 0; width: 42.6875rem; height: 42.6875rem; margin-left: -21.34rem; border-radius: 50%; overflow: hidden; background: var(--sky3);}
-.round img {position: absolute; height: auto; opacity: 0; transition: opacity 1.4s var(--ease);}
-.round img.on {opacity: 1;}
+.round {position: absolute; left: 4.5rem; bottom: 0; width: 42.6875rem; height: 42.6875rem; border-radius: 50%; overflow: hidden; background: var(--sky3);}
+.round img {position: absolute; height: auto; opacity: 0; transform: translateY(9%) scale(.9); transform-origin: 50% 100%; transition: opacity .35s, transform .35s ease-in;}
+.round img.on {opacity: 1; transform: none; transition: opacity .5s .25s, transform .8s cubic-bezier(.3, 1.5, .5, 1) .25s;}
 .round .cut-intake {left: 7.5%; top: 3.5%; width: 82.2%;}
 .round .cut-adopt {left: 3.6%; top: 10.5%; width: 89.8%;}
 .round .cut-rescue {left: 14.1%; top: 15.3%; width: 73.1%;}
 .round .cut-detective {left: 3%; bottom: 0; width: 94%;}
 .round .cut-hotel {left: 4%; top: 2%; width: 103%; max-width: none;}
 .round .cut-cleaning {left: 19%; bottom: -2%; width: 63%;}
-.count {position: absolute; left: 2rem; top: 0; display: flex; font-family: "Pretendard-Black", sans-serif; font-size: 5rem; line-height: 1; letter-spacing: -.04em;}
+.count {position: absolute; left: 54rem; top: 3.4rem; display: flex; font-family: "Pretendard-Black", sans-serif; font-size: 3.2rem; line-height: 1; letter-spacing: -.04em; opacity: .55;}
 .digits {position: relative; display: block; width: .7em; height: 1em; overflow: hidden;}
 .digits b {position: absolute; left: 0; top: 0; line-height: 1; transform: translateY(102%); transition: none;}
 .digits .on {transform: none; transition: transform .3s ease-in .3s;}
 .digits .out {transform: translateY(-102%); transition: transform .3s ease-in;}
-.rotor {position: absolute; right: 0; top: 50%; z-index: 1; width: 380px; height: 380px; transform: translate(40%, -50%);}
-.rotor-in {position: relative; width: 100%; height: 100%;}
-.rotor button {position: absolute; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--cream); transition: box-shadow .4s;}
-.rotor .p0 {left: 0; top: 134px;}
-.rotor .p1 {left: 134px; top: 0;}
-.rotor .p2 {right: 0; top: 134px;}
-.rotor .p3 {left: 134px; bottom: 0;}
-.rotor button.cur {box-shadow: 0 0 0 1.5px var(--key);}
-.rotor img {width: 52px; height: 52px;}
-.mo-arrow {display: none;}
-.more {position: absolute; right: 26.5rem; bottom: 1.25rem; z-index: 2; transform: rotate(14deg);}
-.info {position: absolute; left: 2rem; bottom: 0; z-index: 2; width: 26rem;}
+.tabs {position: absolute; left: 54rem; bottom: 3.2rem; z-index: 2; display: grid; grid-template-columns: repeat(6, 4.6rem); gap: .55rem;}
+.tabs button {display: block; width: 100%; font-family: "Pretendard-Bold", sans-serif; font-size: max(.9rem, 12px); text-align: center;}
+.tabs i {display: grid; place-items: center; width: 100%; aspect-ratio: 1; margin-bottom: .55rem; border-radius: 50%; background: var(--cream); transition: background .3s, transform .4s var(--ease);}
+.tabs img {width: 48%; transition: filter .3s;}
+.tabs .on i {background: var(--key);}
+.tabs .on img {filter: brightness(0) invert(1);}
+.more {position: absolute; left: 54rem; top: 21.6rem; z-index: 2;}
+.info {position: absolute; left: 54rem; top: 7.4rem; z-index: 2; width: 31rem;}
 .progress {display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem;}
 .line {position: relative; width: 5.25rem; height: 2px; overflow: hidden; background: rgba(255,255,255,.7);}
 .line em {position: absolute; inset: 0; background: var(--key); transform: scaleX(0); transform-origin: left;}
 .play {position: relative; width: 24px; height: 24px;}
 .play::before {content: ""; position: absolute; left: 8px; top: 7px; width: 8px; height: 10px; border: solid var(--key); border-width: 0 2.5px;}
 .play.paused::before {width: 0; height: 0; top: 6px; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent var(--key);}
-.names {position: relative; height: 8.6rem; overflow: hidden;}
+.names {position: relative; height: 9.6rem; overflow: hidden;}
 .names li {position: absolute; left: 0; top: 0; width: 100%; visibility: hidden; transform: translateY(101%);}
 .names .on {visibility: visible; transform: none; transition: transform .4s ease-in-out .4s, visibility 0s .4s;}
 .names .out {visibility: hidden; transform: translateY(-101%); transition: transform .4s ease-in-out, visibility 0s .4s;}
-.names h3 {font-size: 3.7rem; line-height: 1.15; letter-spacing: -.05em; white-space: nowrap;}
-.names p {width: 21rem; margin-top: .75rem; font-size: var(--t2);}
+.names h3 {font-size: 4.4rem; line-height: 1.15; letter-spacing: -.05em; white-space: nowrap;}
+.names p {width: 26rem; margin-top: .75rem; font-size: 1.05rem;}
 
 /* ---------- 입소 절차 ---------- */
 .steps {background: var(--sky);}
 .steps .sticky {position: sticky; top: 0; height: 100vh; overflow: hidden;}
 .steps .disc {left: 50%; bottom: 0; width: 95rem; height: 95rem; margin-left: -47.5rem; background: var(--sky2);}
-.steps h2 {position: absolute; left: 0; top: 50%; width: 100%; margin-top: -3rem; font-size: 4.9rem; line-height: 1.2; letter-spacing: -.05em; text-align: center;}
+.steps h2 {position: absolute; left: 0; top: 0; width: 100%; padding-top: 1em; font-size: min(3.9rem, 6.9vh); line-height: 1.2; letter-spacing: -.05em; text-align: center;}
 .steps .note {text-wrap: balance; position: absolute; left: 0; bottom: 5.4rem; width: 100%; font-family: "Pretendard-Bold", sans-serif; text-align: center;}
 .steps .apply {position: absolute; right: 8.5rem; bottom: 2rem;}
-.mark {position: absolute; left: 1em; top: 1em; z-index: 2; display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--sky2); color: var(--key); font-family: "Pretendard-Black", sans-serif; font-size: 1.35em; line-height: 1; transition: background .3s ease-in;}
+.mark {display: grid; place-items: center; width: 2em; height: 2em; margin: 0 auto .4em; border-radius: 50%; background: var(--sky2); color: var(--key); font-family: "Pretendard-Black", sans-serif; font-size: 1.35em; line-height: 1; transition: background .3s ease-in;}
 .mark.on {background: var(--ball);}
-.runway {height: 400vh;}
-.runway i {display: block; height: 100vh;}
+.runway {height: 240vh;}
+.runway i {display: block; height: 60vh;}
 .step-slider {position: static; overflow: visible;}
 .card {width: auto; height: auto; font-size: min(1rem, 1.78vh);}
 @media (min-width: 1025px) {
   .card {position: absolute; top: 0; z-index: 1;}
-  .c1 {left: calc(50% - 42.25em);}
-  .c2 {left: calc(50% - 22.25em);}
-  .c3 {left: calc(50% - 2.25em);}
-  .c4 {left: calc(50% + 17.75em);}
+  .c1 {left: calc(50% - 42.6em);}
+  .c2 {left: calc(50% - 21em);}
+  .c3 {left: calc(50% + .6em);}
+  .c4 {left: calc(50% + 22.2em);}
 }
-.paper {position: relative; display: flex; flex-direction: column; width: 24.5em; height: 32.5em; padding: 1.9em .25em .25em; border-radius: .25em; background: #FBFBF7; box-shadow: -3px 4px 14px rgba(0,69,122,.16); color: var(--ink); text-align: center;}
+.paper {position: relative; display: flex; flex-direction: column; width: 20.4em; height: 32.5em; padding: 1.5em .25em .25em; border-radius: 1.1em; background: #FBFBF7; box-shadow: -3px 4px 14px rgba(0,69,122,.16); color: var(--ink); text-align: center;}
 .tag {position: absolute; left: 50%; top: -1.55em; display: none; padding: .35em .9em 0; border-radius: .4em .4em 0 0; background: #FBFBF7; font-size: max(.8em, 11px); transform: translateX(-50%);}
 .c1 .tag {display: block;}
 .paper h3 {font-size: 2.9em; line-height: 1.14; letter-spacing: -.05em;}
-.paper .desc {width: 17.5em; margin: .9em auto 0; font-size: max(.95em, 12px); line-height: 1.45; text-wrap: balance;}
-.pic {position: relative; flex: 1; margin-top: 1em; border-radius: .19em; background: #DFEBF4;}
-.pic img {position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 105%; transform: translateX(-50%);}
+.paper .desc {width: 17.2em; margin: .7em auto 0; font-size: max(.95em, 12px); line-height: 1.45; text-wrap: balance;}
+.pic {position: relative; flex: 1; margin-top: 1em; border-radius: .9em; background: #DFEBF4;}
+.pic img {position: absolute; left: 50%; bottom: 0; width: auto; max-width: 100%; height: 105%; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%);}
 .c2 .pic {background: #CCE1F2;}
 .c3 .pic {background: #FFE9A3;}
 .c4 .pic {background: #B4D4EC;}
@@ -280,42 +270,44 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .story .end {position: absolute; left: 50%; bottom: 4.375rem; z-index: 3; margin-left: -.625rem;}
 
 /* ---------- 상담 ---------- */
-.ask {padding-bottom: 2.5rem; background: var(--sun); text-align: center; overflow-x: clip;}
-.ask h2 {font-size: 12.6rem; line-height: 1.03; letter-spacing: -.055em;}
-.ask .tel {position: relative; z-index: 1; margin-top: 2rem; font-family: "Pretendard-Black", sans-serif; font-size: 3.5rem; line-height: 1.2; letter-spacing: -.04em;}
+.ask {display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 3rem 5.5rem 5rem 4.5rem; background: var(--sun); overflow-x: clip;}
+.contact {position: relative; z-index: 2; padding-bottom: 1rem;}
+.ask h2 {position: relative; z-index: 1; font-size: 10.4rem; line-height: 1.06; letter-spacing: -.055em;}
+.ask .tel {font-family: "Pretendard-Black", sans-serif; font-size: 3.1rem; line-height: 1.2; letter-spacing: -.04em;}
 .ask .tel a {position: relative; display: inline-block;}
 .ask .tel a::after, .insta h2 a::after {content: ""; position: absolute; left: 0; bottom: -.2rem; width: 0; height: .25rem; background: var(--key); transition: width .4s ease-out;}
-.ask .time {position: relative; z-index: 1; margin: .75rem 0 3rem;}
+.ask .time {margin: .75rem 0 2rem;}
 .ask .btn {z-index: 2;}
 .ask-balls .ball {font-size: .5625rem;}
-.ask-balls .b1 {left: 14.375rem; bottom: 3.125rem;}
-.ask-balls .b2 {left: 2.5rem; bottom: 18.75rem;}
-.ask-balls .b3 {left: 15.5%; bottom: 34rem;}
-.ask-balls .b4 {right: 21.5rem; bottom: 14.5rem;}
-.ask-balls .b5 {right: 17rem; bottom: 9.6rem;}
-.ask-balls .b6 {right: 5rem; bottom: 1.25rem;}
-.ask-balls .b7 {right: -1.875rem; top: 1.25rem;}
+.ask-balls .b1 {left: 38rem; bottom: .6rem;}
+.ask-balls .b2 {left: -2rem; bottom: -1.5rem;}
+.ask-balls .b3 {left: 49rem; top: 3rem;}
+.ask-balls .b4 {right: 27rem; top: 6.4rem;}
+.ask-balls .b5 {right: 21.8rem; top: 3.4rem;}
+.ask-balls .b6 {right: 1.4rem; bottom: 2rem;}
+.ask-balls .b7 {right: 3rem; top: -1.6rem;}
 
 /* ---------- 입양 동물 ---------- */
-.adopt {padding: 6rem 2rem 2.1rem; background: var(--sun);}
-.adopt .head img {width: 4.6rem; margin: 0 auto; transform: rotate(45deg);}
-.adopt .head h2 {margin-top: 1rem; font-size: 5rem; line-height: 1.15; letter-spacing: -.05em; text-align: center;}
-.ad-list {display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem;}
-.ad-card {display: flex; flex-direction: column; min-height: 32.5rem;}
-.box {position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: space-between; padding: 2.4rem 1rem 1.9rem; border-radius: .625rem; overflow: hidden; background: var(--cream2); text-align: center;}
-.box .kind {font-family: "Pretendard-ExtraBold", sans-serif; font-size: 1.375rem; line-height: 1.2;}
-.box img {width: 11rem; height: 11rem; border-radius: 50%; object-fit: cover; transition: transform .6s var(--ease);}
-.box h3 {font-size: 4.2rem; line-height: 1.1; letter-spacing: -.05em;}
+.adopt {padding: 5rem 4.5rem 3rem; background: var(--sun);}
+.adopt .head {display: flex; align-items: center; gap: 1.4rem;}
+.adopt .head > img {width: 3.4rem; transform: rotate(45deg);}
+.adopt .head h2 {font-size: 4.4rem; line-height: 1.15; letter-spacing: -.05em;}
+.adopt .head .btn {margin-left: auto;}
+.ad-list {display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.2rem;}
+.box {position: relative; display: block; padding: .75rem .75rem 1.6rem; border-radius: 1.5rem; background: var(--cream2);}
+.box .pic-wrap {display: block; height: 20rem; margin-bottom: 1.4rem; border-radius: 1rem; overflow: hidden;}
+.box .pic-wrap img {width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease);}
+.box .kind, .box h3, .box .desc {padding: 0 1rem;}
+.box .kind {font-family: "Pretendard-Bold", sans-serif; font-size: 1.05rem; line-height: 1.3;}
+.box h3 {margin: .15rem 0 .5rem; font-size: 2.9rem; line-height: 1.15; letter-spacing: -.05em;}
 .box .desc {font-size: var(--t2);}
-.box .new {position: absolute; right: 0; top: 0; padding: .4rem .8rem; border-radius: 0 0 0 .625rem; background: var(--key); color: var(--cream2); font-size: max(.8rem, 12px);}
-.ad-card .btn {width: 100%; margin-top: .5rem;}
-.all a {display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: space-between; padding: 2.4rem 1rem 6rem; border-radius: .625rem; background: var(--key); color: var(--cream2); font-family: "Pretendard-ExtraBold", sans-serif; font-size: 1.375rem; line-height: 1.2;}
-.all i {display: grid; place-items: center; width: 11rem; height: 11rem; border-radius: 50%; background: #4D8DBE;}
-.all img {width: 1.6rem; filter: brightness(0) invert(1); transform: rotate(-90deg); transition: transform .2s ease-in;}
+.box .new {position: absolute; left: 1.6rem; top: 1.6rem; z-index: 1; padding: .4rem .9rem; border-radius: 2rem; background: var(--key); color: var(--cream2); font-size: max(.8rem, 12px);}
+.box .go {position: absolute; right: 1.6rem; bottom: 1.7rem; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--key); transition: transform .4s var(--ease);}
+.box .go img {width: 1.3rem; filter: brightness(0) invert(1); transform: rotate(-90deg);}
 
 /* ---------- 인스타그램 ---------- */
 .insta {background: var(--cream3); overflow-x: clip;}
-.hill {position: relative; height: 46.5rem; overflow: hidden; background: var(--sun);}
+.hill {position: relative; height: 38.5rem; overflow: hidden; background: var(--sun);}
 .hill::after {content: ""; position: absolute; left: 50%; top: 25rem; width: 130rem; height: 130rem; margin-left: -65rem; border-radius: 50%; background: var(--cream3);}
 .rabbit {position: absolute; left: 50%; top: 5.4rem; z-index: 1; width: 18.6rem; margin-left: -9.3rem; transform-origin: 50% 100%; animation: nibble 3.2s ease-in-out infinite;}
 @keyframes nibble {0%, 60%, 100% {transform: none;} 70%, 86% {transform: scale(1.015, .985);} 78% {transform: scale(.995, 1.01);}}
@@ -323,27 +315,20 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .side-txt br {display: none;}
 .side-txt.l {left: 2.375rem;}
 .side-txt.r {right: 2.375rem;}
-.field {position: relative; height: 34.375rem;}
-.here {position: absolute; left: 50%; bottom: calc(100% + 7rem); z-index: 3; width: 12rem; margin-left: -6rem;}
+.field {position: relative; padding-bottom: 5rem;}
+.here {position: absolute; left: 50%; bottom: calc(100% + 1.4rem); z-index: 3; width: 12rem; margin-left: -6rem;}
 .here svg {overflow: visible;}
 .here text {font-size: 21px;}
 .here img {width: 1.7rem; margin: .4rem auto 0; filter: brightness(0) saturate(100%) invert(23%) sepia(91%) saturate(1650%) hue-rotate(185deg) brightness(92%) contrast(101%); transition: transform .3s var(--ease);}
-.insta h2 {position: absolute; left: 0; top: 5.6rem; z-index: 2; width: 100%; font-size: 4rem; line-height: 1.2; letter-spacing: -.05em; text-align: center; pointer-events: none;}
-.insta h2 a {position: relative; display: inline-block; pointer-events: auto;}
-.photos li {position: absolute; border-radius: .625rem; overflow: hidden;}
+.insta h2 {font-size: 4rem; line-height: 1.2; letter-spacing: -.05em; text-align: center;}
+.insta h2 a {position: relative; display: inline-block;}
+.photos {margin-top: 3rem; overflow: hidden;}
+.photos ul {display: flex; align-items: center; width: max-content; animation: photos 60s linear infinite;}
+@keyframes photos {to {transform: translateX(-50%);}}
+.photos li {position: relative; flex-shrink: 0; width: 17rem; height: 17rem; margin-right: 1.25rem; border-radius: 1.25rem; overflow: hidden;}
+.photos li:nth-child(odd):not(.copy), .photos .even {width: 21rem; height: 21rem;}
 .photos img {width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease);}
 .photos span {position: absolute; left: 0; bottom: 0; width: 100%; padding: 1.6rem .8rem .6rem; background: linear-gradient(transparent, rgba(0,45,80,.75)); color: #fff; font-size: var(--t2); line-height: 1.3; opacity: 0; transform: translateY(.6rem); transition: opacity .3s, transform .3s;}
-.g1 {left: -.625rem; top: -10rem; width: 7.625rem; height: 7.625rem;}
-.g2 {left: -3.125rem; top: 7.5rem; width: 9.8125rem; height: 9.8125rem;}
-.g3 {left: 2.5rem; bottom: 5rem; width: 15.25rem; height: 15.25rem;}
-.g4 {left: 13.125rem; top: -11.875rem; width: 17.25rem; height: 17.25rem;}
-.g5 {left: calc(50% - 5.875rem); bottom: 1.25rem; width: 11.75rem; height: 11.75rem;}
-.g6 {right: 17.875rem; top: -12.5rem; width: 16.125rem; height: 16.125rem;}
-.g7 {right: 15.3125rem; top: 4.6rem; width: 8.5rem; height: 8.5rem;}
-.g8 {right: 4.6875rem; bottom: 3.75rem; width: 15.8125rem; height: 15.8125rem;}
-.g9 {right: -.9375rem; top: -10rem; width: 10.625rem; height: 10.625rem;}
-
-.photos .copy {display: none;}
 
 /* ---------- footer ---------- */
 .footer {position: relative; z-index: 1; background: var(--cream3); font-size: var(--t2);}
@@ -401,11 +386,8 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 
 /* ---------- hover ---------- */
 @media (hover: hover) {
-  .btn:hover, .box:hover + .btn {transform: scale(.96);}
-  .btn:hover span, .box:hover + .btn span {transform: translateX(.4rem);}
-  .btn:hover span::before, .box:hover + .btn span::before {opacity: 1; transform: none;}
-  .btn:hover span::after, .box:hover + .btn span::after {opacity: 0; transform: translateX(4rem);}
-  .more:hover {transform: rotate(6deg);}
+  .btn:hover span::after, button:hover > .btn span::after {animation: hop .7s ease-in-out;}
+  .btn:hover {background: var(--key-dark);}
   .nav button:hover span::after, .dep2 a:hover::after, .f-nav a:hover::after, .f-info a:hover::after {left: 0; width: 100%;}
   .btn-apply:hover::before, .btn-apply:hover::after, .btn-apply:hover span {transform: translateY(.75rem);}
   .header:has(.btn-apply:hover)::before {transform: none;}
@@ -413,17 +395,18 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .btn-burger:hover i:nth-child(2) {transform: translateY(1px);}
   .menu-open .btn-burger:hover i:nth-child(1) {transform: translateY(3px) rotate(12deg);}
   .menu-open .btn-burger:hover i:nth-child(2) {transform: translateY(-3px) rotate(-12deg);}
-  .dep1:hover .ball {opacity: 1;}
+  .dep1:hover .ball {opacity: 1; animation: hop .7s ease-in-out infinite;}
   .sns a:hover {transform: scale(1.1);}
   .circle-link:hover {transform: scale(1.1);}
-  .rotor button:hover {box-shadow: 0 0 0 1.5px var(--key);}
+  .tabs button:hover i {transform: translateY(-.4rem);}
   .read .prev:hover img, .read .next:hover img {transform: scale(1.2);}
   .timeline button:hover i::after {opacity: 1; transform: none;}
   .timeline button:hover .photo img {transform: scale(1.05);}
   .ask .tel a:hover::after, .insta h2 a:hover::after {width: 100%;}
-  .box:hover img {transform: scale(1.06);}
-  .all a:hover img {transform: rotate(-90deg) translateY(35%);}
+  .box:hover .pic-wrap img {transform: scale(1.06);}
+  .box:hover .go {transform: translateX(.4rem);}
   .here:hover img {transform: scale(1.15);}
+  .photos:hover ul {animation-play-state: paused;}
   .photos li:hover img {transform: scale(1.06);}
   .photos li:hover span {opacity: 1; transform: none;}
   .quick-btn:hover {transform: scale(1.05);}
@@ -438,10 +421,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   html {font-size: 4.26667vw;}
   .btn {min-width: 7.75rem; height: 2.6rem; padding: 0 1.7rem; font-size: 1rem;}
 
-  .intro-tit {font-size: 4.2rem;}
-  .intro-txt .pc {display: none;}
-  .intro-tit.pc, .intro-ball {display: none;}
-  .intro-tit.mo {display: block;}
+  .intro-tit {font-size: 3.9rem;}
   .intro-txt {bottom: 1.25rem; padding: 0 1rem;}
 
   .header {height: 3rem; padding: 0 1rem;}
@@ -455,7 +435,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .btn-apply span {line-height: inherit;}
 
   .menu {height: 100vh; height: 100dvh; z-index: 510; overflow-y: auto; transform: translateY(-102%);}
-  .scallop {display: none;}
+  .wave {display: none;}
   .menu-top {position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: center; height: 3rem; background: var(--cream);}
   .menu-top img {width: 2.1rem;}
   .btn-close {position: absolute; right: 1rem; padding: .5rem 0; font-family: "Pretendard-Bold", sans-serif; font-size: .875rem;}
@@ -464,8 +444,6 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .menu-list > li + li {margin-top: .5rem;}
   .dep1 {font-size: 2.2rem; line-height: 1.3;}
   .dep1 .ball {font-size: .15rem;}
-  .dep1 .ball:nth-of-type(1) {left: -13em; bottom: 0;}
-  .dep1 .ball:nth-of-type(2) {right: -13em; top: 0;}
   .dep2 {display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1rem; max-width: 20rem; max-height: 0; margin: 0 auto; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height .35s ease, opacity .35s, visibility 0s linear .35s;}
   .dep2 li + li {margin: 0;}
   .dep2 a {padding: .3rem 0; font-size: .9375rem;}
@@ -474,15 +452,11 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .menu .sns {position: static; margin-top: 2rem;}
 
   .hero {height: 51rem;}
-  .hero h1 {position: absolute; left: 0; top: 7rem; width: 100%; text-align: center;}
-  .hero .tit {position: static; display: block; font-size: 3.9rem; line-height: 1.08;}
-  .hero .t1 .ln {display: inline-block;}
-  .hero .t2 {text-align: center;}
-  .hero .t2 .ln {display: inline-block;}
+  .hero h1 {left: 0; top: 6.6rem; width: 100%; text-align: center;}
+  .hero .tit {letter-spacing: -.05em; line-height: 1.12;}
   .hero .t1 {font-size: 3.5rem;}
   .hero .t2 {font-size: 3.05rem; margin-top: .1rem;}
   .hero .sub {left: 0; right: 0; top: 4.6rem; font-size: .875rem; text-align: center;}
-  .hero .sub br {display: none;}
   .figure {left: 50%; top: 14.6rem; width: 21.6rem; margin-left: -10.5rem;}
   .hero > .sns {display: none;}
   .hero > .b1 {left: -9rem; top: 35rem; font-size: 2rem;}
@@ -495,22 +469,18 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .circle-link span::after {left: auto; right: 2.9rem;}
 
   .service {padding-top: 27rem;}
-  .service h2 {font-size: 7.6rem; line-height: 1.02;}
+  .service h2 {padding-left: 1rem; font-size: 5.4rem; line-height: 1.04;}
   .service h2 br {display: inline;}
-  .service .decor {left: 68%; top: 25.2rem; font-size: .42rem;}
-  .service .arrow {margin-top: 1.25rem;}
-  .stage {height: 37rem;}
+  .service .decor {left: 74%; top: 35.6rem; font-size: .42rem;}
+  .stage {height: 42.4rem; margin-top: 1.75rem;}
   .stage .disc {width: 41.375rem; height: 41.375rem; margin-left: -20.69rem;}
-  .round {bottom: auto; top: 0; width: 21.4375rem; height: 21.4375rem; margin-left: -10.72rem;}
-  .rotor {display: none;}
-  .count {left: auto; right: 1rem; top: 26.4rem; z-index: 2; font-size: 2.9rem;}
-  .mo-arrow {position: absolute; top: 20.4rem; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;}
-  .mo-arrow img {width: 1.25rem;}
-  .mo-arrow.prev {left: .5rem; transform: rotate(90deg);}
-  .mo-arrow.next {right: .5rem; transform: rotate(-90deg);}
-  .more {right: auto; left: 50%; bottom: auto; top: 20.4rem; transform: translateX(-50%);}
-  .more:hover {transform: translateX(-50%) scale(.96);}
-  .info {left: 0; bottom: auto; top: 26.4rem; width: 100%; padding: 0 1rem; display: flex; flex-direction: column-reverse;}
+  .round {left: 1rem; bottom: auto; top: 0; width: 21.4375rem; height: 21.4375rem;}
+  .count {left: auto; right: 1rem; top: 28.9rem; z-index: 2; font-size: 2.2rem;}
+  .tabs {left: 1rem; bottom: auto; top: 22.4rem; grid-template-columns: repeat(6, 1fr); gap: .5rem; width: 21.4375rem;}
+  .tabs button {font-size: .75rem;}
+  .tabs i {margin-bottom: .35rem;}
+  .more {left: 1rem; top: 38.6rem;}
+  .info {left: 0; top: 28.4rem; width: 100%; padding: 0 1rem; display: flex; flex-direction: column-reverse;}
   .names {height: 7.4rem;}
   .names h3 {font-size: 2.6rem;}
   .names p {width: 100%; margin-top: 1rem; font-size: .9375rem;}
@@ -521,10 +491,10 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .steps .disc {width: 41.375rem; height: 41.375rem; margin-left: -20.69rem;}
   .steps .sticky::before {content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 24rem; background: var(--sky2);}
   .runway {display: none;}
-  .steps h2 {position: relative; top: 0; margin: 0; font-size: 2.35rem;}
+  .steps h2 {position: relative; padding: 0; font-size: 2.35rem;}
   .step-slider {position: relative; margin-top: 3.4rem;}
   .card {width: 20.5rem; font-size: 1rem;}
-  .paper {width: 100%; height: 24.4rem; padding-top: 1.25rem;}
+  .paper {width: 100%; height: 26.6rem; padding-top: 1.1rem;}
   .tag {display: block; top: -1.6rem; font-size: .8125rem;}
   .paper h3 {font-size: 2rem;}
   .paper .desc {width: 17.5rem; font-size: .875rem;}
@@ -561,31 +531,33 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .arc {bottom: 6rem; width: 13rem; margin-left: -6.5rem;}
   .story .end {bottom: 3.4rem;}
 
-  .ask {padding: 2.8rem 0 2rem;}
+  .ask {display: block; padding: 2.8rem 1rem 2.4rem;}
+  .contact {padding: 0;}
   .ask h2 {font-size: 4.3rem; line-height: 1.08;}
   .ask .tel {margin-top: 1.5rem; font-size: 2.1rem;}
-  .ask .tel a {display: block; width: max-content; margin: 0 auto;}
+  .ask .tel a {display: block; width: max-content;}
   .ask .time {margin: .6rem 0 2rem; font-size: .875rem;}
   .ask-balls .ball {font-size: .34rem;}
-  .ask-balls .b1 {left: auto; right: 1.25rem; bottom: 1.1rem;}
-  .ask-balls .b2 {left: 1rem; bottom: 1.8rem;}
+  .ask-balls .b1 {left: auto; right: 1.25rem; bottom: 3.2rem;}
+  .ask-balls .b2 {left: auto; right: 5.4rem; bottom: 1.2rem;}
   .ask-balls .b3 {left: auto; right: .6rem; bottom: 17rem;}
   .ask-balls .b4, .ask-balls .b5, .ask-balls .b6, .ask-balls .b7 {display: none;}
 
-  .adopt {padding: 4.5rem 1rem 1rem;}
-  .adopt .head img {width: 3.8rem;}
-  .adopt .head h2 {font-size: 2.7rem;}
-  .ad-list {display: block; margin-top: 1.5rem;}
-  .ad-card {min-height: 0;}
-  .ad-card + .ad-card {margin-top: 1.5rem;}
-  .box {gap: 1.1rem; padding: 1.75rem 1rem 1.5rem;}
-  .box .kind, .all a {font-size: 1.25rem;}
-  .box h3 {font-size: 3.1rem;}
-  .box .desc {font-size: .9375rem;}
-  .box .new {left: 0; right: 0; border-radius: 0; font-size: .8125rem; line-height: 1;}
-  .box .new + .kind {margin-top: 1.4rem;}
-  .all a {gap: 2rem; padding: 3rem 1rem;}
-  .all i {width: 8.75rem; height: 8.75rem;}
+  .adopt {padding: 4rem 1rem 1rem;}
+  .adopt .head {flex-wrap: wrap; gap: .7rem;}
+  .adopt .head > img {width: 2.4rem;}
+  .adopt .head h2 {font-size: 2.5rem;}
+  .adopt .head .btn {margin: .4rem 0 0;}
+  .ad-list {display: block; margin-top: 1.4rem;}
+  .ad-card + .ad-card {margin-top: .75rem;}
+  .box {display: grid; grid-template-columns: 8.4rem 1fr; grid-template-rows: 1fr auto auto 1fr; padding: .6rem; border-radius: 1.25rem;}
+  .box .pic-wrap {grid-row: 1 / 5; height: 10.4rem; margin: 0; border-radius: .9rem;}
+  .box .kind, .box h3, .box .desc {padding: 0 0 0 1rem;}
+  .box .kind {align-self: end; font-size: .875rem;}
+  .box h3 {margin: 0 0 .3rem; font-size: 1.9rem;}
+  .box .desc {font-size: .8125rem;}
+  .box .new {left: auto; right: .9rem; top: .9rem; padding: .25rem .6rem; font-size: .75rem;}
+  .box .go {display: none;}
 
   .hill {height: 17.4rem;}
   .hill::after {top: 11.6rem; width: 46rem; height: 46rem; margin-left: -23rem;}
@@ -594,15 +566,12 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .side-txt br {display: inline;}
   .side-txt.l {left: 1rem;}
   .side-txt.r {right: 1rem; text-align: right;}
-  .field {height: auto; padding-top: .6rem;}
+  .field {height: auto; padding: .6rem 0 2.5rem;}
   .here {position: relative; left: 0; bottom: 0; display: block; width: 10rem; margin: 0 auto;}
-  .insta h2 {position: static; margin-top: 2.6rem; font-size: 2.35rem;}
-  .photos {margin-top: 3rem; overflow: hidden;}
-  .photos ul {display: flex; width: max-content; animation: photos 40s linear infinite;}
-  .photos li {position: relative; inset: auto; flex-shrink: 0; width: 16rem; height: 16rem; border-radius: 0;}
-  .photos .copy {display: block;}
+  .insta h2 {margin-top: 2.6rem; font-size: 2.35rem;}
+  .photos ul {animation-duration: 40s;}
+  .photos li, .photos li:nth-child(odd):not(.copy), .photos .even {width: 14rem; height: 14rem; margin-right: .6rem; border-radius: 1rem;}
   .photos span {opacity: 1; transform: none; font-size: .8125rem;}
-  @keyframes photos {to {transform: translateX(-50%);}}
 
   .f-top {display: block; padding: 1.75rem 1rem;}
   .f-logo {display: block; width: 9rem;}
