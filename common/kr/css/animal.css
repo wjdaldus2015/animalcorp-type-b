@@ -257,17 +257,21 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .timeline button i::after {content: ""; position: absolute; inset: -.25rem; border: 1px solid var(--key); border-radius: 50%; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s;}
 .timeline .swiper-slide-active i::after {opacity: 1; transform: none;}
 .timeline time, .timeline span {display: block;}
-.timeline .swiper-slide-active span {font-family: "Pretendard-ExtraBold", sans-serif;}
-.read {position: absolute; left: 0; top: 84.5rem; z-index: 5; width: 100%; padding: 4.4rem 0;}
-.read .prev, .read .next {position: absolute; top: 6.4rem; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem;}
-.read .prev {left: 1.2rem; transform: rotate(90deg);}
-.read .next {right: 1.2rem; transform: rotate(-90deg);}
+.timeline .swiper-slide-active .name {font-family: "Pretendard-ExtraBold", sans-serif;}
+.timeline .photo {width: 17rem; height: 20rem; margin: 1.5rem auto 4.2rem; border-radius: .625rem; overflow: hidden; background: var(--sky3); transform: scale(.88); transform-origin: 50% 0; transition: transform .6s var(--ease);}
+.timeline .photo img {width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease);}
+.timeline .swiper-slide-active .photo {transform: scale(1.18);}
+.read {position: absolute; left: 50%; top: 108.6rem; z-index: 5; width: 54rem; margin-left: -27rem;}
+.read .prev, .read .next {position: absolute; top: 2.2rem; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem;}
+.read .prev {left: 0; transform: rotate(90deg);}
+.read .next {right: 0; transform: rotate(-90deg);}
 .read .prev img, .read .next img {width: 1.4rem; height: 1.4rem; transition: transform .3s var(--ease);}
-.heads {display: grid; width: 58rem; margin: 0 auto;}
+.heads {display: grid; width: 42rem; margin: 0 auto;}
 .heads li {grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .4s ease-in-out, visibility 0s linear .4s;}
 .heads .on {opacity: 1; visibility: visible; transition: opacity .4s ease-in-out .3s, visibility 0s .3s;}
 .heads button {display: block; width: 100%; text-align: center; word-break: keep-all;}
-.heads strong {display: block; text-wrap: balance; font-size: 4.2rem; line-height: 1.16; letter-spacing: -.05em;}
+.heads strong {display: block; text-wrap: balance; font-size: 3rem; line-height: 1.2; letter-spacing: -.05em;}
+.heads .btn {margin-top: 1.5rem;}
 .cursor span {position: fixed; left: 0; top: 0; z-index: 450; width: 28px; height: 28px; border-radius: 50%; background: var(--ball); font-family: "Pretendard-ExtraBold", sans-serif; font-size: 15px; line-height: 28px; text-align: center; opacity: 0; pointer-events: none;}
 .arc {position: absolute; left: 50%; bottom: 7.6rem; z-index: 3; width: 17rem; margin-left: -8.5rem; overflow: visible;}
 .arc text, .here text {fill: var(--key); font-family: "Pretendard-ExtraBold", sans-serif; font-size: 19px; letter-spacing: -.02em;}
@@ -413,6 +417,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .rotor button:hover {box-shadow: 0 0 0 1.5px var(--key);}
   .read .prev:hover img, .read .next:hover img {transform: scale(1.2);}
   .timeline button:hover i::after {opacity: 1; transform: none;}
+  .timeline button:hover .photo img {transform: scale(1.05);}
   .ask .tel a:hover::after, .insta h2 a:hover::after {width: 100%;}
   .box:hover img {transform: scale(1.06);}
   .all a:hover img {transform: rotate(-90deg) translateY(35%);}
@@ -538,11 +543,16 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .side.right {right: -1.6rem; top: 9.6rem; font-size: .6rem;}
   .timeline {top: 45rem;}
   .timeline h3 {font-size: 1.25rem;}
-  .timeline .swiper-slide {width: 7.8rem;}
-  .read {top: 53rem; padding: 3.4rem 0;}
+  .timeline .swiper-slide {width: 14.4rem;}
+  .timeline time, .timeline .name {opacity: 0; transition: opacity .4s;}
+  .timeline .swiper-slide-active time, .timeline .swiper-slide-active .name {opacity: 1;}
+  .timeline .photo {width: 13.4rem; height: 15.4rem; margin: 1.1rem auto 2rem; transform: scale(.92);}
+  .timeline .swiper-slide-active .photo {transform: scale(1.1);}
+  .read {left: 0; top: 71.6rem; width: 100%; margin-left: 0;}
   .read .prev, .read .next {display: none;}
   .heads {width: 20.4rem;}
-  .heads strong {font-size: 2.35rem; line-height: 1.2;}
+  .heads strong {font-size: 1.75rem; line-height: 1.25;}
+  .heads .btn {margin-top: 1.1rem;}
   .cursor {display: none;}
   .arc {bottom: 6rem; width: 13rem; margin-left: -6.5rem;}
   .story .end {bottom: 3.4rem;}

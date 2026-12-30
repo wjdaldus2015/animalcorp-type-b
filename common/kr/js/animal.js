@@ -318,7 +318,9 @@ $(function () {
     on: {slideChange: (sw) => $heads.removeClass("on").eq(sw.realIndex).addClass("on")},
   });
   $(".timeline").on("click", "button", function () {
-    storySwiper.slideToLoop(+$(this).closest(".swiper-slide").data("swiper-slide-index"));
+    const $slide = $(this).closest(".swiper-slide");
+    if ($slide.hasClass("swiper-slide-active")) return $heads.filter(".on").find("button").trigger("click");
+    storySwiper.slideToLoop(+$slide.data("swiper-slide-index"));
   });
   $(".read .prev").on("click", () => storySwiper.slidePrev());
   $(".read .next").on("click", () => storySwiper.slideNext());
@@ -327,11 +329,11 @@ $(function () {
   const chars = gsap.utils.toArray(".cursor span");
   const OFFSET = [0, 30, 60, 98, 128];
   const canHover = window.matchMedia("(hover: hover)").matches;
-  $heads.find("button").on("mousemove", (e) => {
+  $(".timeline").on("mousemove", ".swiper-slide-active .photo", (e) => {
     if (!isPc() || !canHover) return;
     chars.forEach((el, i) => gsap.to(el, {x: e.clientX + OFFSET[i] + 18, y: e.clientY + 18, duration: 1.2, delay: 0.04 * i, ease: "power4.out", overwrite: "auto"}));
-  }).on("mouseenter", () => isPc() && canHover && $(".cursor span").css("transition", "opacity .4s").css("opacity", 1))
-    .on("mouseleave", () => $(".cursor span").css("opacity", 0));
+  }).on("mouseenter", ".swiper-slide-active .photo", () => isPc() && canHover && $(".cursor span").css("transition", "opacity .4s").css("opacity", 1))
+    .on("mouseleave", ".photo", () => $(".cursor span").css("opacity", 0));
 
   /* 팝업 */
   const modal = document.querySelector(".modal");
