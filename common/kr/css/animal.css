@@ -32,8 +32,8 @@ button {border: 0; background: none; font: inherit; color: inherit; cursor: poin
 section {position: relative;}
 .blind {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;}
 a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offset: 3px;}
-.skip-navi {position: fixed; left: 10px; top: -60px; z-index: 3000; padding: 10px 20px; background: var(--key); color: #fff;}
-.skip-navi:focus {top: 10px;}
+.skip-navi {position: fixed; left: 10px; top: 0; transform: translateY(-110%); z-index: 3000; padding: 10px 20px; background: var(--key); color: #fff;}
+.skip-navi:focus {transform: none;}
 .arrow {width: 1.25rem; height: 1.25rem;}
 .ln {display: block; white-space: nowrap;}
 .js [data-up], .js [data-line] {opacity: 0;}
@@ -76,7 +76,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .nav button {display: block; padding: 1.5rem .5rem; font-family: "Pretendard-Bold", sans-serif; font-size: max(.95rem, 13px); line-height: 1.4; white-space: nowrap;}
 .nav button span, .dep2 a, .f-nav a, .f-info a {position: relative;}
 .nav button span::after, .dep2 a::after, .f-nav a::after, .f-info a::after {content: ""; position: absolute; right: 0; bottom: -2px; width: 0; height: 1px; background: currentColor; transition: width .3s ease-out;}
-.btn-burger {position: absolute; left: calc(50% + 17.5rem); top: 50%; z-index: 2; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border-radius: 50%; transition: left .6s var(--ease);}
+.btn-burger {position: absolute; left: calc(50% + max(17.5rem, 232px)); top: 50%; z-index: 2; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border-radius: 50%; transition: left .6s var(--ease);}
 .btn-burger i {position: absolute; left: 25%; width: 50%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease);}
 .btn-burger i:nth-child(1) {top: calc(50% - 4px);}
 .btn-burger i:nth-child(2) {top: calc(50% + 2px);}
@@ -600,6 +600,13 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .m-txt {margin-top: 1.5rem; overflow: visible;}
   .m-txt h2 {font-size: 2.1rem;}
   .m-desc {margin: 1.25rem 0 1.75rem; font-size: 1rem;}
+}
+
+/* 가로로 눕힌 휴대폰처럼 낮은 화면 */
+@media (max-height: 480px) {
+  .quick ul {display: grid; grid-template-columns: auto auto; justify-items: end; column-gap: 1rem;}
+  .quick a i {width: 44px; height: 44px;}
+  .quick a span {font-size: 14px;}
 }
 
 @media (prefers-reduced-motion: reduce) {

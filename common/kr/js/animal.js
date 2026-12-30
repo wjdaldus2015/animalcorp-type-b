@@ -214,7 +214,7 @@ $(function () {
   });
   media.add("(max-width: 1024px)", () => {
     gsap.set(".card", {clearProps: "all"});
-    const stepSwiper = new Swiper(".step-slider", {slidesPerView: "auto", centeredSlides: true, spaceBetween: 10, speed: 800});
+    const stepSwiper = new Swiper(".step-slider", {slidesPerView: "auto", centeredSlides: true, spaceBetween: 10, speed: 800, longSwipesRatio: 0.25});
     if (!reduce) gsap.utils.toArray(".ad-card").forEach((el) => gsap.from(el, {scrollTrigger: {trigger: el, start: "top bottom", once: true}, y: 40, opacity: 0, duration: 0.6, clearProps: "all"}));
     return () => stepSwiper.destroy(true, true);
   });
@@ -241,6 +241,7 @@ $(function () {
     loop: true,
     loopedSlides: $heads.length,
     speed: 500,
+    longSwipesRatio: 0.25,
     on: {slideChange: (sw) => $heads.removeClass("on").eq(sw.realIndex).addClass("on")},
   });
   $(".timeline").on("click", "button", function () {
