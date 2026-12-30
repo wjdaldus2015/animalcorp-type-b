@@ -222,6 +222,11 @@ $(function () {
     const scrub = {trigger: ".story .top", start: "top bottom", end: "center center", scrub: true};
     gsap.to(".side.left", {yPercent: 50, ease: "none", scrollTrigger: {...scrub}});
     gsap.to(".side.right", {yPercent: -50, ease: "none", scrollTrigger: {...scrub}});
+    gsap.timeline({defaults: {ease: "none", duration: 1}, scrollTrigger: {trigger: ".hero", start: "top top", end: "55% top", scrub: 0.6}})
+      .to(".figure", {yPercent: 12}, 0)
+      .fromTo(".hero > .b1", {yPercent: 12}, {yPercent: 0}, 0)
+      .fromTo(".hero > .b2", {yPercent: 8}, {yPercent: 0}, 0)
+      .fromTo(".hero > .b4", {yPercent: 14}, {yPercent: 0}, 0);
     gsap.from(".ask-balls .ball", {scrollTrigger: {trigger: ".ask", start: "top 55%", once: true}, y: -window.innerHeight * 0.7, rotate: -200, opacity: 0, duration: 1.5, stagger: 0.09, ease: "bounce.out"});
     gsap.from(".sun-disc", {yPercent: -45, opacity: 0, ease: "none", scrollTrigger: {trigger: ".sun-disc", start: "bottom 95%", end: "bottom center", scrub: true}});
     gsap.from(".arc", {y: -120, opacity: 0, duration: 0.8, scrollTrigger: {trigger: ".arc", start: "top 95%", once: true}});
