@@ -40,16 +40,8 @@ $(function () {
     if (reduce) return;
     document.querySelectorAll("[data-up]").forEach((el) => ScrollTrigger.create({trigger: el, start: "top bottom", once: true, onEnter: () => upIn(el)}));
     document.querySelectorAll("[data-line]").forEach((el) => ScrollTrigger.create({trigger: el, start: "top 95%", once: true, onEnter: () => lineIn(el)}));
-    gsap.fromTo(".hero .ln", {y: () => window.innerHeight * -0.4, rotate: (i) => (i % 2 ? 10 : -10), opacity: 0}, {y: 0, rotate: (i) => (i === 3 ? -2 : 0), opacity: 1, duration: 1.1, stagger: 0.12, ease: "bounce.out"});
-    gsap.fromTo(".sun", {scale: 0}, {scale: 1, duration: 1.1, ease: "back.out(1.5)"});
-    gsap.fromTo(".orbit .ball", {scale: 0}, {scale: 1, duration: 0.6, delay: 0.8, stagger: 0.15, ease: "back.out(2)"});
-    gsap.fromTo(".figure", {yPercent: 45, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1.2, delay: 0.25, ease: "back.out(1.2)"});
-    gsap.fromTo(".peek", {yPercent: 90}, {yPercent: 0, duration: 0.9, delay: 1.3, ease: "back.out(1.8)"});
-    gsap.fromTo(".bubble", {scale: 0, rotate: -60}, {scale: 1, rotate: 0, duration: 0.9, delay: 0.9, stagger: 0.18, ease: "back.out(1.8)"});
-    const box = document.querySelector(".hero").getBoundingClientRect();
-    const from = {x: box.width * (isPc() ? 0.75 : 0.5), y: window.innerHeight * 0.5};
-    gsap.from(".confetti > *", {x: (i, el) => from.x - el.offsetLeft, y: (i, el) => from.y - el.offsetTop, scale: 0, rotate: 360, duration: 1.3, delay: 0.7, stagger: 0.03, ease: "expo.out"});
-    gsap.to(".bubble, .confetti > *", {scrollTrigger: {trigger: ".hero", start: "top top", end: "bottom top", scrub: 1}, yPercent: (i) => -40 - (i % 4) * 45, ease: "none"});
+    gsap.fromTo(".hero .ln", {yPercent: 28, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: "power2.out"});
+    gsap.fromTo(".figure", {x: isPc() ? 90 : 0, y: isPc() ? 0 : 50, opacity: 0}, {x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out"});
     gsap.fromTo(".hero .sub", {opacity: 0}, {opacity: 1, duration: 1, delay: 0.75});
     gsap.fromTo(".hero .sns li", {opacity: 0, yPercent: 50}, {opacity: 1, yPercent: 0, stagger: 0.2, duration: 1.4, ease: "power3.out"});
   };

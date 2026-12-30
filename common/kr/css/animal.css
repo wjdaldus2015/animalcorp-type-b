@@ -137,39 +137,6 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .figure {position: absolute; left: 43.5rem; top: 5.4rem; z-index: 2; width: 48.6rem; pointer-events: none;}
 .figure img {width: 100%; height: auto; transform-origin: 50% 100%; animation: breathe 5s ease-in-out infinite;}
 @keyframes breathe {50% {transform: scale(1.006, 1.014);}}
-.hero-bg {position: absolute; left: 0; top: 0; width: 100%; height: 72rem; overflow: hidden; background: var(--sun);}
-.rays {position: absolute; left: 68rem; top: 28rem; width: 170rem; height: 170rem; margin: -85rem 0 0 -85rem; border-radius: 50%; background: repeating-conic-gradient(#FFEEB0 0 9deg, transparent 9deg 18deg); animation: spin 120s linear infinite;}
-.sun {position: absolute; left: 68rem; top: 30rem; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; border: 1.1rem solid var(--cream2); border-radius: 50%; background: var(--sky4);}
-.orbit {position: absolute; left: 68rem; top: 30rem; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; animation: spin 18s linear infinite;}
-.orbit .ball {font-size: .52rem; left: 50%; top: -2rem; margin-left: -5em;}
-.orbit .ball.white {top: auto; bottom: -1.4rem; font-size: .36rem;}
-@keyframes spin {to {transform: rotate(1turn);}}
-.hero .glad {padding: 0 .26em .04em .22em; margin-left: .06em; border-radius: .32em; background: var(--key); color: var(--sun);}
-.peek {position: absolute; left: 23.6rem; top: 44.6rem; z-index: 2; width: 15.4rem;}
-.peek img {width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 99%); mask-image: linear-gradient(90deg, #000 90%, transparent 99%); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); animation: nod 3.6s ease-in-out infinite;}
-@keyframes nod {0%, 60%, 100% {rotate: 0deg;} 70% {rotate: -5deg;} 85% {rotate: 4deg;}}
-.bubble {position: absolute; z-index: 2; width: 10rem; height: 10rem;}
-.bubble img {width: 100%; height: 100%; border: .45rem solid var(--cream2); border-radius: 50%; object-fit: cover; animation: float 4.6s ease-in-out infinite;}
-.bubble.p1 {left: 78.4rem; top: 7rem; width: 8.8rem; height: 8.8rem;}
-.bubble.p2 {left: 37.4rem; top: 7.2rem; width: 9.6rem; height: 9.6rem;}
-.bubble.p3 {left: 38.2rem; top: 41.4rem; width: 11.4rem; height: 11.4rem;}
-.bubble.p2 img {animation-delay: -1.6s;}
-.bubble.p3 img {animation-delay: -3s;}
-@keyframes float {50% {transform: translateY(-1rem) rotate(5deg);}}
-.confetti > * {position: absolute; z-index: 1; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--key);}
-.confetti .c1 {left: 27rem; top: 9rem;}
-.confetti .c2 {left: 33rem; top: 13.6rem; width: 2.2rem; height: .8rem; border-radius: 1rem; background: var(--sky4); rotate: 35deg;}
-.confetti .c3 {left: 50.4rem; top: 9.4rem; background: var(--cream2); width: 1.8rem; height: 1.8rem;}
-.confetti .c4 {left: 20rem; top: 11.4rem; background: var(--cream2);}
-.confetti .c5 {left: 3.2rem; top: 11rem; width: 2.4rem; height: .8rem; border-radius: 1rem; rotate: -30deg;}
-.confetti .c6 {left: 24.4rem; top: 38.4rem; width: 2.2rem; height: .8rem; border-radius: 1rem; background: var(--cream2); rotate: 50deg;}
-.confetti .c7 {left: 33rem; top: 41rem; background: var(--sky4); width: 1.7rem; height: 1.7rem;}
-.confetti .c8 {left: 10rem; top: 46rem; background: var(--sky4); width: 2.2rem; height: .8rem; border-radius: 1rem; rotate: 20deg;}
-.confetti .c9 {left: 86.4rem; top: 19.6rem;}
-.confetti .c10 {left: 19.4rem; top: 48rem; background: var(--cream2); width: 1.6rem; height: 1.6rem;}
-.confetti .c11, .confetti .c12 {width: 3.4rem; height: 3.4rem; border-radius: 0; background: none;}
-.confetti .c11 {left: 2.6rem; top: 44rem; rotate: 20deg;}
-.confetti .c12 {left: 57.4rem; top: 6rem; rotate: -25deg;}
 .hero .sns {position: absolute; left: 4.9rem; top: 37.6rem; z-index: 3;}
 .hero > .ball {z-index: 3;}
 .hero > .b1 {left: -3rem; top: 54rem; font-size: 3.4rem;}
@@ -424,7 +391,6 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 
 /* ---------- hover ---------- */
 @media (hover: hover) {
-  .peek:hover img {transform: translateY(-2.4rem) scale(1.04);}
   .btn:hover span::after, button:hover > .btn span::after {animation: hop .7s ease-in-out;}
   .btn:hover {background: var(--key-dark);}
   .nav button:hover span::after, .dep2 a:hover::after, .f-nav a:hover::after, .f-info a:hover::after {left: 0; width: 100%;}
@@ -494,29 +460,9 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .hero h1 {left: 0; top: 6.6rem; width: 100%; text-align: center;}
   .hero .tit {letter-spacing: -.05em; line-height: 1.12;}
   .hero .t1 {font-size: 3.5rem;}
-  .hero .t2 {font-size: 2.8rem; margin-top: .3rem;}
+  .hero .t2 {font-size: 3.05rem; margin-top: .1rem;}
   .hero .sub {left: 0; right: 0; top: 4.6rem; font-size: .875rem; text-align: center;}
   .figure {left: 50%; top: 14.6rem; width: 21.6rem; margin-left: -10.5rem;}
-  .hero-bg {height: 44rem;}
-  .rays {left: 50%; top: 26rem; width: 84rem; height: 84rem; margin: -42rem 0 0 -42rem;}
-  .sun, .orbit {left: 50%; top: 26.2rem; width: 19.6rem; height: 19.6rem; margin: -9.8rem 0 0 -9.8rem;}
-  .sun {border-width: .5rem;}
-  .orbit .ball {top: -1rem; font-size: .26rem;}
-  .orbit .ball.white {bottom: -.6rem; font-size: .19rem;}
-  .peek {left: -.7rem; top: 29.4rem; width: 7rem;}
-  .bubble img {border-width: .25rem;}
-  .bubble.p1 {left: 18.4rem; top: 14.6rem; width: 4.8rem; height: 4.8rem;}
-  .bubble.p2 {left: .8rem; top: 15.8rem; width: 4.4rem; height: 4.4rem;}
-  .bubble.p3 {display: none;}
-  .confetti > * {width: .6rem; height: .6rem;}
-  .confetti .c1 {left: 6.4rem; top: 15.4rem;}
-  .confetti .c2 {left: 16.6rem; top: 15.2rem; width: 1.1rem; height: .4rem;}
-  .confetti .c3 {left: 1rem; top: 22.6rem; width: .9rem; height: .9rem;}
-  .confetti .c4 {left: 22rem; top: 21.4rem;}
-  .confetti .c5 {left: 1.2rem; top: 4.4rem; width: 1.1rem; height: .4rem;}
-  .confetti .c6 {left: 21.6rem; top: 4.4rem; width: 1.1rem; height: .4rem;}
-  .confetti .c7, .confetti .c8, .confetti .c9, .confetti .c10, .confetti .c11 {display: none;}
-  .confetti .c12 {left: 21.4rem; top: 32rem; width: 1.9rem; height: 1.9rem;}
   .hero > .sns {display: none;}
   .hero > .b1 {left: -9rem; top: 35rem; font-size: 2rem;}
   .hero > .b2 {left: 12rem; top: 35.6rem; font-size: 2.2rem;}
