@@ -151,7 +151,7 @@ $(function () {
     if (open === $body.hasClass("menu-open")) return;
     $body.toggleClass("menu-open", open);
     $html.toggleClass("menu-lock", open);
-    $(".btn-burger, .btn-menu").attr("aria-expanded", open);
+    $(".btn-burger, .btn-menu, .nav button").attr("aria-expanded", open);
     $(".btn-burger .blind").text(open ? "전체메뉴 닫기" : "전체메뉴 열기");
     if (open) {
       stopSmooth();
@@ -161,7 +161,7 @@ $(function () {
       $(".menu-list > li").removeClass("open");
     }
   };
-  $(".btn-burger, .btn-menu").on("click", () => toggleMenu(!$body.hasClass("menu-open")));
+  $(".btn-burger, .btn-menu, .nav button").on("click", () => toggleMenu(!$body.hasClass("menu-open")));
   $(".btn-close").on("click", () => {
     toggleMenu(false);
     $(".btn-menu").trigger("focus");

@@ -74,9 +74,9 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .logo img {width: 3.4rem;}
 .nav {position: absolute; left: 50%; top: 0; z-index: 2; transform: translateX(-50%); transition: opacity .45s var(--ease) .1s, visibility 0s;}
 .nav ul {display: flex; gap: 1.5rem;}
-.nav a {display: block; padding: 1.5rem .5rem; font-family: "Pretendard-Bold", sans-serif; font-size: max(.95rem, 13px); line-height: 1.4; white-space: nowrap;}
-.nav a span, .dep2 a, .f-nav a, .f-info a {position: relative;}
-.nav a span::after, .dep2 a::after, .f-nav a::after, .f-info a::after {content: ""; position: absolute; right: 0; bottom: -2px; width: 0; height: 1px; background: currentColor; transition: width .3s ease-out;}
+.nav button {display: block; padding: 1.5rem .5rem; font-family: "Pretendard-Bold", sans-serif; font-size: max(.95rem, 13px); line-height: 1.4; white-space: nowrap;}
+.nav button span, .dep2 a, .f-nav a, .f-info a {position: relative;}
+.nav button span::after, .dep2 a::after, .f-nav a::after, .f-info a::after {content: ""; position: absolute; right: 0; bottom: -2px; width: 0; height: 1px; background: currentColor; transition: width .3s ease-out;}
 .btn-burger {position: absolute; left: calc(50% + 17.5rem); top: 50%; z-index: 2; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border-radius: 50%; transition: left .6s var(--ease);}
 .btn-burger i {position: absolute; left: 25%; width: 50%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease);}
 .btn-burger i:nth-child(1) {top: calc(50% - 4px);}
@@ -404,7 +404,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .btn:hover span::before, .box:hover + .btn span::before {opacity: 1; transform: none;}
   .btn:hover span::after, .box:hover + .btn span::after {opacity: 0; transform: translateX(4rem);}
   .more:hover {transform: rotate(6deg);}
-  .nav a:hover span::after, .dep2 a:hover::after, .f-nav a:hover::after, .f-info a:hover::after {left: 0; width: 100%;}
+  .nav button:hover span::after, .dep2 a:hover::after, .f-nav a:hover::after, .f-info a:hover::after {left: 0; width: 100%;}
   .btn-apply:hover::before, .btn-apply:hover::after, .btn-apply:hover span {transform: translateY(.75rem);}
   .header:has(.btn-apply:hover)::before {transform: none;}
   .btn-burger:hover i:nth-child(1) {transform: translateY(-1px);}
