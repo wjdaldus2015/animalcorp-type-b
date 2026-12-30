@@ -100,12 +100,12 @@ $(function () {
       smooth.to = gsap.utils.clamp(0, max, smooth.to + e.deltaY * (e.deltaMode === 1 ? 33 : 1));
       smooth.on = true;
     }, {passive: false});
-    gsap.ticker.add(() => {
+    gsap.ticker.add((time, delta) => {
       if (!smooth.on) return;
       const now = window.scrollY;
       const gap = smooth.to - now;
       if (Math.abs(gap) < 1) return stopSmooth();
-      const step = gap * SMOOTH;
+      const step = gap * (1 - Math.pow(1 - SMOOTH, delta / 16.67));
       window.scrollTo(0, now + (Math.abs(step) < 1 ? Math.sign(gap) : step));
     });
     $(window).on("mousedown keydown", stopSmooth);
