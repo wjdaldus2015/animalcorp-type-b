@@ -250,18 +250,20 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
 .side.left {left: -2.5rem; top: 14rem; font-size: 2.3rem;}
 .side.right {right: 3.75rem; top: 17rem; font-size: 1.5rem;}
 .timeline {position: absolute; left: 0; top: 73.75rem; z-index: 5; width: 100%;}
+.timeline::before {content: ""; position: absolute; left: 0; top: 3.4875rem; width: 100%; height: 1px; background: var(--key);}
+.timeline .swiper {width: 80rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 .7rem, #000 calc(100% - .7rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 .7rem, #000 calc(100% - .7rem), transparent);}
 .timeline h3 {margin-bottom: 1.25rem; font-family: "Pretendard-ExtraBold", sans-serif; font-size: 1.5rem; line-height: 1.2; text-align: center;}
-.timeline .swiper-slide {width: 21.375rem; padding-top: .4375rem;}
-.timeline button {position: relative; display: block; width: 100%; padding-top: 1.2rem; border-top: 1px solid var(--key); font-size: var(--t2); line-height: 1.4; text-align: center;}
+.timeline .swiper-slide {width: 16rem; padding-top: .4375rem;}
+.timeline button {position: relative; display: block; width: 100%; padding-top: 1.2rem; border-top: 1px solid transparent; font-size: var(--t2); line-height: 1.4; text-align: center;}
 .timeline button i {position: absolute; left: 50%; top: -.28rem; width: .5rem; height: .5rem; margin-left: -.25rem; border-radius: 50%; background: var(--key);}
 .timeline button i::after {content: ""; position: absolute; inset: -.25rem; border: 1px solid var(--key); border-radius: 50%; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s;}
 .timeline .swiper-slide-active i::after {opacity: 1; transform: none;}
 .timeline time, .timeline span {display: block;}
 .timeline .swiper-slide-active .name {font-family: "Pretendard-ExtraBold", sans-serif;}
-.timeline .photo {width: 17rem; height: 20rem; margin: 1.5rem auto 4.2rem; border-radius: .625rem; overflow: hidden; background: var(--sky3); transform: scale(.88); transform-origin: 50% 0; transition: transform .6s var(--ease);}
+.timeline .photo {width: 14.4rem; height: 18.6rem; margin: 1.4rem auto .5rem; border-radius: .625rem; overflow: hidden; background: var(--sky3); box-shadow: 0 0 0 0 var(--key); transition: box-shadow .4s var(--ease);}
 .timeline .photo img {width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease);}
-.timeline .swiper-slide-active .photo {transform: scale(1.18);}
-.read {position: absolute; left: 50%; top: 108.6rem; z-index: 5; width: 54rem; margin-left: -27rem;}
+.timeline .swiper-slide-active .photo {box-shadow: 0 0 0 .25rem var(--key);}
+.read {position: absolute; left: 50%; top: 104.2rem; z-index: 5; width: 54rem; margin-left: -27rem;}
 .read .prev, .read .next {position: absolute; top: 2.2rem; z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem;}
 .read .prev {left: 0; transform: rotate(90deg);}
 .read .next {right: 0; transform: rotate(-90deg);}
@@ -543,13 +545,15 @@ a:focus-visible, button:focus-visible {outline: 3px solid #FF8A00; outline-offse
   .side.right {right: -1.6rem; top: 9.6rem; font-size: .6rem;}
   .timeline {top: 45rem;}
   .timeline h3 {font-size: 1.25rem;}
-  .timeline .swiper-slide {width: 14.4rem;}
-  .timeline time, .timeline .name {opacity: 0; transition: opacity .4s;}
-  .timeline .swiper-slide-active time, .timeline .swiper-slide-active .name {opacity: 1;}
-  .timeline .photo {width: 13.4rem; height: 15.4rem; margin: 1.1rem auto 2rem; transform: scale(.92);}
-  .timeline .swiper-slide-active .photo {transform: scale(1.1);}
-  .read {left: 0; top: 71.6rem; width: 100%; margin-left: 0;}
-  .read .prev, .read .next {display: none;}
+  .timeline::before {top: 3.1875rem;}
+  .timeline .swiper {width: 18rem;}
+  .timeline .swiper-slide {width: 18rem;}
+  .timeline .photo {width: 16.4rem; height: 17.4rem; margin: 1.1rem auto .5rem;}
+  .timeline .swiper-slide-active .photo {box-shadow: none;}
+  .read {left: 0; top: 72.2rem; width: 100%; margin-left: 0;}
+  .read .prev, .read .next {top: -11.9rem; width: 2.75rem; height: 2.75rem;}
+  .read .prev {left: .35rem;}
+  .read .next {right: .35rem;}
   .heads {width: 20.4rem;}
   .heads strong {font-size: 1.75rem; line-height: 1.25;}
   .heads .btn {margin-top: 1.1rem;}
